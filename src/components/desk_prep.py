@@ -32,7 +32,7 @@ RTL_CSS = """
 """
 
 MACRO = {"ES=F": "חוזה S&P", "NQ=F": "חוזה נאסד\"ק", "^VIX": "VIX", "^TNX": "תשואת 10 שנים",
-         "DX-Y.NYB": "דולר (DXY)", "BZ=F": "ברנט", "GC=F": "זהב", "HYG": "אג\"ח זבל (HYG)"}
+         "DX-Y.NYB": "דולר (DXY)", "BZ=F": "ברנט", "CL=F": "נפט WTI", "GC=F": "זהב", "HYG": "אג\"ח זבל (HYG)"}
 INDICES = ["SPY", "QQQ", "SMH", "IWM", "RSP"]
 HEDGE_VEHICLES = ["SPY", "QQQ", "SMH", "IWM"]
 
@@ -74,7 +74,18 @@ def _md_to_html(md: str) -> str:
 @st.cache_data(ttl=120, show_spinner=False)
 def _closes(tickers: tuple[str, ...], period: str = "1y") -> pd.DataFrame:
     c = yf.download(list(tickers), period=period, progress=False, auto_adjust=True)["Close"]
-    return c.to_frame(tickers[0]) if isinstance(c, pd.Series) else c
+    c = c.to_frame(tickers[0]) if isinstance(c, pd.Series) else c
+    # Yahoo sometimes drops symbols (rate limits on cloud hosts) — fill them from Twelve Data
+    missing = [t for t in tickers if t not in c or c[t].dropna().empty]
+    if missing:
+        from src.data.external_feeds import twelvedata_daily
+        days = {"3mo": 92, "6mo": 183, "1y": 366, "2y": 731}.get(period, 366)
+        start = (pd.Timestamp.today() - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+        for t in missing:
+            s = twelvedata_daily(t, start)
+            if not s.empty:
+                c[t] = s["Close"].reindex(c.index.union(s.index)).ffill() if not c.empty else s["Close"]
+    return c
 
 
 def _trend_row(x: pd.Series) -> dict:
@@ -162,7 +173,51 @@ def _pct(v, signed=True):
     return f"{v:+.1%}" if signed else f"{v:.1%}"
 
 
+@st.cache_data(ttl=120, show_spinner=False)
+def trigger_table() -> pd.DataFrame:
+    """Evaluate the analyst's scenario triggers (knowledge/triggers.csv) against live prices."""
+    tr = pd.read_csv(os.path.join(KNOW_DIR, "triggers.csv"))
+    c = _closes(tuple(tr.ticker.unique()))
+    rows = []
+    for r in tr.itertuples():
+        x = c[r.ticker].dropna() if r.ticker in c else pd.Series(dtype=float)
+        if len(x) < 2:
+            rows.append(dict(**r._asdict(), value=np.nan, hit=None))
+            continue
+        p = float(x.iloc[-1])
+        n = {"vs_sma50": 50, "vs_sma100": 100, "vs_sma200": 200}.get(r.metric)
+        v = (p / float(x.tail(n).mean()) - 1) * 100 if n else p
+        hit = v > r.level if r.op == ">" else v < r.level
+        rows.append(dict(**r._asdict(), value=v, price=p, hit=bool(hit)))
+    return pd.DataFrame(rows)
+
+
+def _render_triggers():
+    path = os.path.join(KNOW_DIR, "triggers.csv")
+    if not os.path.exists(path):
+        return
+    t = trigger_table()
+    _rtl("<h3>מד תרחישים — טריגרים מהתדריך מול מחיר חי</h3>")
+    hits = t[t.hit == True]  # noqa: E712
+    k = st.columns(3)
+    k[0].metric("טריגרים פעילים", f"{len(hits)} / {len(t)}")
+    k[1].metric("לכיוון תרחיש ג' (דובי)", int((hits.scenario == "ג").sum()))
+    k[2].metric("לכיוון תרחיש ב' (שורי)", int((hits.scenario == "ב").sum()))
+    unit = t.metric.map(lambda m: "% מהממוצע" if m.startswith("vs_") else "")
+    out = pd.DataFrame({
+        "מצב": t.hit.map({True: "🔴 פעיל", False: "⚪ לא", None: "—"}).where(
+            ~((t.hit == True) & (t.scenario == "ב")), "🟢 פעיל"),  # noqa: E712
+        "טריגר": t["name"], "תרחיש": t.scenario,
+        "ערך עכשיו": [f"{v:,.2f}{(' ' + u) if u else ''}" if pd.notna(v) else "—" for v, u in zip(t.value, unit)],
+        "סף": t.level, "דרך פעולה לפי השיטה": t.action,
+    })
+    st.dataframe(out, hide_index=True, use_container_width=True)
+    _note("הטריגרים נכתבים ע\"י האנליסט בכל תדריך (insiders_club/knowledge/triggers.csv) ונבדקים כאן מול סגירה/מחיר אחרון. "
+          "ניתוח לפי השיטה — לא המלצה.")
+
+
 def _render_briefing():
+    _render_triggers()
     days = list_briefings()
     if not days:
         _rtl("<p>התדריך המלא לא מפורסם בגרסה הציבורית, כי הוא כולל תוכן של המועדון.</p>"
@@ -218,7 +273,7 @@ def _render_data():
         for col, r in zip(cols, m.itertuples()):
             fmt = f"{r.last:,.2f}" if r.last < 1000 else f"{r.last:,.0f}"
             col.metric(r.name, fmt, f"{r.day:+.2%}")
-        _note("שינוי יומי מתחת לכל נתון. תשואת 10 שנים: אזור המפתח בשיטה 5.2%–5.4%. "
+        _note("שינוי יומי מתחת לכל נתון. תשואת 10 שנים יורדת יחד עם אג\"ח זבל = פחד צמיחה ואשראי, לא הקלה. "
               "אג\"ח זבל יורד = מרווחי האשראי מתרחבים — בודקים אותו יחד עם התשואה.")
     if not idx.empty:
         _rtl("<h3>רמות CTA — המדדים מול הממוצעים</h3>")
@@ -280,9 +335,97 @@ def _render_hedges():
           "מחירי אמצע (Yahoo, בהשהיה). ניתוח לפי השיטה — לא המלצה; ההחלטות וגודל הפוזיציה שלך.")
 
 
+def _event_universe() -> list[str]:
+    from src.data.black_raven import CLUB_PORTFOLIO, MASTER_WATCHLIST
+    rk = os.path.join(KNOW_DIR, "club_ranking.csv")
+    club = pd.read_csv(rk).ticker.tolist() if os.path.exists(rk) else list(CLUB_PORTFOLIO)
+    tiers = [t for t, m in MASTER_WATCHLIST.items() if m["tier"] in (1, 2) and "." not in t]
+    return list(dict.fromkeys(club + tiers))
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _earnings(universe: tuple[str, ...]) -> pd.DataFrame:
+    from src.data.external_feeds import earnings_calendar
+    return earnings_calendar(list(universe), days_fwd=14)
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _econ() -> pd.DataFrame:
+    from src.data.external_feeds import fmp_economic_calendar
+    return fmp_economic_calendar(days_back=1, days_fwd=7)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _grades(tickers: tuple[str, ...]) -> pd.DataFrame:
+    from src.data.external_feeds import fmp_grades
+    return fmp_grades(list(tickers), days_back=7)
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _news(ticker: str) -> pd.DataFrame:
+    from src.data.external_feeds import finnhub_company_news
+    return finnhub_company_news(ticker, days_back=3)
+
+
+def _render_events():
+    from src.data.external_feeds import keys_status
+    ks = keys_status()
+    missing = [k for k, ok in ks.items() if not ok]
+    if missing:
+        _note("מפתחות חסרים ב-.env: " + ", ".join(missing) +
+              ". מפתח חינמי: Twelve Data — twelvedata.com, FMP — financialmodelingprep.com, Finnhub — finnhub.io, Tiingo — tiingo.com.")
+    universe = _event_universe()
+
+    _rtl("<h3>לוח כלכלי — ארה\"ב, השפעה גבוהה ובינונית</h3>")
+    ec = _econ()
+    if ec.empty:
+        _note("אין נתונים (נדרש FMP_API_KEY).")
+    else:
+        t = pd.to_datetime(ec["date"], utc=True).dt.tz_convert("Asia/Jerusalem")
+        st.dataframe(pd.DataFrame({
+            "מועד (ישראל)": t.dt.strftime("%d/%m %H:%M"), "אירוע": ec["event"], "השפעה": ec.get("impact"),
+            "קודם": ec.get("previous"), "צפי": ec.get("estimate"), "בפועל": ec.get("actual"),
+        }), hide_index=True, use_container_width=True)
+
+    _rtl("<h3>דוחות ב-14 הימים הקרובים — רשימת המעקב</h3>")
+    er = _earnings(tuple(universe))
+    if er.empty:
+        _note("אין דוחות בחלון, או שחסר מפתח FMP או Finnhub.")
+    else:
+        st.dataframe(pd.DataFrame({
+            "תאריך": er["date"], "מניה": er["symbol"], "צפי רווח למניה": er.get("epsEstimated"),
+            "צפי הכנסות": er.get("revenueEstimated"), "רווח בפועל": er.get("epsActual"),
+        }), hide_index=True, use_container_width=True)
+        _note("לפי השיטה: לפני דוח — מניה, מרווח או כלום. לא קונים אופציות ערומות (‏IV Crush).")
+
+    _rtl("<h3>שינויי דירוג של אנליסטים — 7 ימים</h3>")
+    top = tuple(universe[:15])
+    if st.button("טען שינויי דירוג (15 המניות הראשונות)", key="desk_ev_grades"):
+        gr = _grades(top)
+        if gr.empty:
+            _note("אין שינויים, או שחסר FMP_API_KEY.")
+        else:
+            st.dataframe(pd.DataFrame({
+                "תאריך": gr["date"], "מניה": gr["symbol"], "בית השקעות": gr.get("gradingCompany"),
+                "מ-": gr.get("previousGrade"), "ל-": gr.get("newGrade"), "פעולה": gr.get("action"),
+            }), hide_index=True, use_container_width=True)
+    else:
+        _note("טעינה ידנית — כל מניה היא קריאה נפרדת, והמכסה החינמית מוגבלת.")
+
+    _rtl("<h3>חדשות חברה — 3 ימים</h3>")
+    tk = st.selectbox("מניה", universe, key="desk_ev_news")
+    nw = _news(tk)
+    if nw.empty:
+        _note("אין חדשות, או שחסר FINNHUB_API_KEY.")
+    else:
+        for r in nw.itertuples():
+            st.markdown(f"- `{r.datetime:%d/%m %H:%M}` [{r.headline}]({r.url}) — {r.source}")
+        _note("חדשות הן נתונים, לא המלצה. דירוג לפי השיטה: 🔥A+ מאקרו, ⚡A צווארי בקבוק וחוזים, 📉B–C רעש.")
+
+
 def render_desk_prep():
     st.markdown(RTL_CSS, unsafe_allow_html=True)
-    sub = st.tabs(["📋 הכנה ליום המסחר", "👁️ מעקב רשימת המעקב", "📊 נתונים", "🛡️ גידורים"])
+    sub = st.tabs(["📋 הכנה ליום המסחר", "👁️ מעקב רשימת המעקב", "📊 נתונים", "🛡️ גידורים", "📅 לוח אירועים"])
     with sub[0]:
         _render_briefing()
     with sub[1]:
@@ -291,3 +434,5 @@ def render_desk_prep():
         _render_data()
     with sub[3]:
         _render_hedges()
+    with sub[4]:
+        _render_events()

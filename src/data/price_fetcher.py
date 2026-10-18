@@ -234,7 +234,12 @@ def fetch_ohlcv_robust(ticker: str, period: str = "1y") -> pd.DataFrame:
     except Exception as e:
         print(f"[yf] {ticker}: {e}")
 
-    return pd.DataFrame()
+    # Twelve Data → Tiingo fallback (need TWELVEDATA_API_KEY / TIINGO_API_KEY)
+    from src.data.external_feeds import twelvedata_daily, tiingo_daily
+    days = {"3mo": 92, "6mo": 183, "1y": 366, "2y": 731, "5y": 1827}[yf_period]
+    start = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
+    df = twelvedata_daily(ticker, start)
+    return df if not df.empty else tiingo_daily(ticker, start)
 
 
 def fetch_history_robust(ticker: str, start: str, monthly: bool = False) -> pd.Series:
@@ -270,7 +275,18 @@ def fetch_history_robust(ticker: str, start: str, monthly: bool = False) -> pd.S
     except Exception as e:
         print(f"[yf history] {ticker}: {e}")
 
-    return pd.Series(dtype=float)
+    # Twelve Data → Tiingo fallback (need TWELVEDATA_API_KEY / TIINGO_API_KEY)
+    from src.data.external_feeds import twelvedata_daily, tiingo_daily
+    df = twelvedata_daily(ticker, start)
+    if df.empty:
+        df = tiingo_daily(ticker, start)
+    if df.empty:
+        return pd.Series(dtype=float)
+    s = df["Close"].dropna()
+    if monthly:
+        s = s.resample("ME").last().dropna()
+    s.name = ticker
+    return s
 
 
 def _parse_chart_response(data: dict) -> pd.DataFrame:

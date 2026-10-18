@@ -112,6 +112,10 @@ MASTER_WATCHLIST: dict[str, dict] = {
                   "raven_override": ("NEW LISTING — <1y price history, no 200-SMA anchor", "#f59e0b")},
     "GH":        {"tier": 3, "name": "Guardant Health",     "sector": "Liquid Biopsy (non-AI growth)", "entry": "sma50", "entry_note": "50-Day SMA",
                   "raven_override": ("OUTSIDE AI-INFRA THESIS — operating losses; club growth position", "#f59e0b")},
+    # ── Insiders Club portfolio additions (journal update 06/10/2026) ──
+    "STRL":      {"tier": 3, "name": "Sterling Infrastructure", "sector": "Data Center Site Development / E-Infra", "entry": "sma50", "entry_note": "50-Day SMA"},
+    "SEI":       {"tier": 3, "name": "Solaris Energy Infra", "sector": "Behind-the-Meter DC Power", "entry": "sma50", "entry_note": "50-Day SMA",
+                  "raven_override": ("HIGH VOLATILITY — capex-heavy onsite power, financing watch", "#f59e0b")},
     # ── TIER 4: DANGER ZONE — spenders, leveraged cloud, no pricing power ─────
     "SMCI":      {"tier": 4, "name": "Super Micro",         "sector": "OEM Margin Collapse (GM 11.2%)", "entry": "avoid",  "entry_note": "Avoid / Short — split rally is not a thesis change",
                   "raven_override": ("LIQUIDITY ANOMALY / RETAIL FOMO TRAP — GM collapsed to 11.2%; 10-for-1 split rally ignored", "#ef4444")},
@@ -132,9 +136,9 @@ MASTER_WATCHLIST: dict[str, dict] = {
 # channel יומן-מסחר-וסיכום-שבוע). Synced by the daily insiders-club study task.
 CLUB_PORTFOLIO: tuple[str, ...] = (
     "AGX", "VIAV", "AEHR", "TER", "TTMI", "ARM", "POWL", "VICR", "SMTC", "AAOI",
-    "SANM", "AMKR", "UCTT", "AIP", "VECO", "GLW", "ALGM", "PENG", "TSEM", "SNDK",
-    "BE", "SITM", "FPS", "CRDO", "GH",
-)
+    "SANM", "AIP", "VECO", "GLW", "PENG", "TSEM", "SNDK",
+    "BE", "SITM", "FPS", "CRDO", "GH", "STRL", "SEI",
+)  # 06/10/2026: exited AMKR, UCTT, ALGM; entered STRL, SEI
 
 # Backwards-compatible tier→{ticker: "Name — sector"} view used by fetch_tier_radar
 TIER_UNIVERSE: dict[int, dict[str, str]] = {}
