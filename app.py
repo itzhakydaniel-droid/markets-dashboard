@@ -319,7 +319,14 @@ div[data-testid="stRadio"] div[role="radiogroup"] > label {
 }
 div[data-testid="stRadio"] div[role="radiogroup"] > label:hover { border-color: #3A4152; color: #F4F6FA !important; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child { display: none; }
-label[data-baseweb="radio"] > div:first-of-type:not(:has(p)) { display: none !important; }
+label[data-testid="stRadioOption"] > div > div:first-child:not([data-testid]) { display: none !important; }
+label[data-testid="stRadioOption"] {
+    background: #12151C; border: 1px solid #232833; border-radius: 999px;
+    padding: 6px 16px !important; margin: 0 !important; cursor: pointer;
+}
+label[data-testid="stRadioOption"]:hover { border-color: #3A4152; }
+label[data-testid="stRadioOption"][data-selected="true"] { background: #1E2140; border-color: #7C83FF; }
+label[data-testid="stRadioOption"][data-selected="true"] p { color: #F4F6FA; font-weight: 600; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
     background: #1E2140;
     border-color: #7C83FF; color: #F4F6FA; font-weight: 600;
