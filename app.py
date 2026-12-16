@@ -319,6 +319,7 @@ div[data-testid="stRadio"] div[role="radiogroup"] > label {
 }
 div[data-testid="stRadio"] div[role="radiogroup"] > label:hover { border-color: #3A4152; color: #F4F6FA !important; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child { display: none; }
+label[data-baseweb="radio"] > div:first-of-type:not(:has(p)) { display: none !important; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
     background: #1E2140;
     border-color: #7C83FF; color: #F4F6FA; font-weight: 600;
