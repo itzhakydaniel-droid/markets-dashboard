@@ -10,26 +10,26 @@ import plotly.express as px
 from plotly.subplots import make_subplots
 
 # ── Theme constants ───────────────────────────────────────────────────────────
-BG       = "#0d141c"
-CARD     = "#101828"
-BORDER   = "#1E2832"
-GRID     = "#22304a"
-TEXT     = "#fffffe"
-MUTED    = "#a2b6df"
-DIM      = "#475467"
-GREEN    = "#10b981"
-RED      = "#ef4444"
+BG       = "#0B0D12"
+CARD     = "#12151C"
+BORDER   = "#232833"
+GRID     = "#1C212B"
+TEXT     = "#F4F6FA"
+MUTED    = "#8E97A8"
+DIM      = "#5B6475"
+GREEN    = "#22C55E"
+RED      = "#F05252"
 YELLOW   = "#f59e0b"
-BLUE     = "#3b82f6"
-PURPLE   = "#8b5cf6"
+BLUE     = "#60A5FA"
+PURPLE   = "#A78BFA"
 INDIGO   = "#6366f1"
-CYAN     = "#0CABC2"
-MAGENTA  = "#f00069"
-TEAL     = "#5DC7D6"
+CYAN     = "#38BDF8"
+MAGENTA  = "#7C83FF"
+TEAL     = "#7DD3FC"
 
 BASE_LAYOUT = dict(
-    paper_bgcolor=BG,
-    plot_bgcolor=CARD,
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
     font=dict(family="Inter, sans-serif", color=TEXT, size=12),
     xaxis=dict(gridcolor=GRID, zeroline=False, showgrid=True,
                tickfont=dict(color=MUTED, size=11), linecolor=BORDER),
@@ -58,7 +58,7 @@ def _apply(fig: go.Figure, h: int = 340, title: str = "") -> go.Figure:
 # ── 1. Macro gauge ────────────────────────────────────────────────────────────
 def macro_gauge(total: int, max_score: int = 70) -> go.Figure:
     pct = total / max_score
-    if pct >= .80:   bar_c, lbl = "#ef4444", "TOO HOT"
+    if pct >= .80:   bar_c, lbl = "#F05252", "TOO HOT"
     elif pct >= .60: bar_c, lbl = "#f59e0b", "WARM"
     elif pct >= .40: bar_c, lbl = BLUE,      "NEUTRAL"
     elif pct >= .20: bar_c, lbl = INDIGO,    "COOL"
@@ -137,16 +137,16 @@ def vix_chart(vix_df: pd.DataFrame) -> go.Figure:
     ymax = max(float(vix.max()) + 5, 45)
     fig.add_hrect(y0=30, y1=ymax, fillcolor="rgba(239,68,68,0.08)", line_width=0,
                   annotation_text="EXTREME FEAR", annotation_position="top right",
-                  annotation_font=dict(color="#ef4444", size=10))
+                  annotation_font=dict(color="#F05252", size=10))
     fig.add_hrect(y0=20, y1=30, fillcolor="rgba(245,158,11,0.08)", line_width=0,
                   annotation_text="FEAR", annotation_position="top right",
                   annotation_font=dict(color="#f59e0b", size=10))
     fig.add_hrect(y0=15, y1=20, fillcolor="rgba(59,130,246,0.06)", line_width=0,
                   annotation_text="NORMAL", annotation_position="top right",
-                  annotation_font=dict(color="#3b82f6", size=10))
+                  annotation_font=dict(color="#60A5FA", size=10))
     fig.add_hrect(y0=0, y1=15, fillcolor="rgba(16,185,129,0.06)", line_width=0,
                   annotation_text="COMPLACENT", annotation_position="top right",
-                  annotation_font=dict(color="#10b981", size=10))
+                  annotation_font=dict(color="#22C55E", size=10))
 
     # Threshold lines (bright and visible)
     for level, color, label in [
@@ -220,11 +220,11 @@ def sector_heatmap(sector_df: pd.DataFrame, period: str = "1d") -> go.Figure:
             colors=df["Return %"],
             colorscale=[
                 [0.0,  "#7f1d1d"],
-                [0.2,  "#ef4444"],
-                [0.42, "#1f2937"],
-                [0.5,  "#1e2533"],
-                [0.58, "#1f2937"],
-                [0.8,  "#10b981"],
+                [0.2,  "#F05252"],
+                [0.42, "#232833"],
+                [0.5,  "#232833"],
+                [0.58, "#232833"],
+                [0.8,  "#22C55E"],
                 [1.0,  "#064e3b"],
             ],
             cmid=0, showscale=True,
@@ -324,9 +324,9 @@ def stocks_heatmap(quotes_df: pd.DataFrame, title: str = "Watchlist Heatmap") ->
             colorscale=[
                 [0.0,  "#7f1d1d"],
                 [0.2,  "#dc2626"],
-                [0.4,  "#1f2937"],
-                [0.5,  "#1e2533"],
-                [0.6,  "#1f2937"],
+                [0.4,  "#232833"],
+                [0.5,  "#232833"],
+                [0.6,  "#232833"],
                 [0.8,  "#059669"],
                 [1.0,  "#064e3b"],
             ],
@@ -600,8 +600,8 @@ def kill_zone_radar(df: pd.DataFrame) -> go.Figure:
         return go.Figure()
 
     tier_meta = {
-        1: ("T1", "#10b981", "ABSOLUTE MONOPOLY"),
-        2: ("T2", "#3b82f6", "CAPEX RECEIVERS"),
+        1: ("T1", "#22C55E", "ABSOLUTE MONOPOLY"),
+        2: ("T2", "#60A5FA", "CAPEX RECEIVERS"),
         3: ("T3", "#f59e0b", "MOMENTUM"),
     }
 
@@ -775,7 +775,7 @@ def kill_zone_radar(df: pd.DataFrame) -> go.Figure:
         ),
         margin=dict(l=140, r=24, t=68, b=44),
         hoverlabel=dict(
-            bgcolor="#0d1117",
+            bgcolor="#0B0D12",
             bordercolor=BORDER,
             font=dict(color=TEXT, size=12, family="Inter"),
         ),
@@ -988,7 +988,7 @@ def yield_spread_chart(spread: pd.Series, label: str = "10Y − 2Y") -> go.Figur
         x=spread.index, y=spread.values,
         mode="lines", name=label,
         line=dict(color=MAGENTA, width=1.8),
-        fill="tozeroy", fillcolor="rgba(240,0,105,.08)",
+        fill="tozeroy", fillcolor="rgba(124,131,255,.08)",
         hovertemplate="%{x|%d %b %Y}: %{y:+.2f}pp<extra></extra>",
     ))
     fig.add_hline(y=0, line=dict(color=RED, width=1.4, dash="dash"),
@@ -1133,7 +1133,7 @@ def rs_flow_heatmap(df: pd.DataFrame) -> go.Figure:
     zmax = max(1.0, float(np.nanmax(np.abs(z))))
     fig = go.Figure(go.Heatmap(
         z=z, x=labels, y=list(d["Sector"]),
-        colorscale=[[0, RED], [0.5, "#101828"], [1, GREEN]],
+        colorscale=[[0, RED], [0.5, "#12151C"], [1, GREEN]],
         zmid=0, zmin=-zmax, zmax=zmax,
         text=[[f"{v:+.1f}" if v == v else "—" for v in row] for row in z],
         texttemplate="%{text}", textfont=dict(size=11, color=TEXT),

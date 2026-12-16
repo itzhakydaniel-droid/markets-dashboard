@@ -107,11 +107,11 @@ except Exception as _import_err:
 # ── CSS ───────────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap');
 
-html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
-.main { background: #0d141c; }
-.stApp { background: #0d141c; }
+html, body, [class*="css"] { font-family: 'Inter', 'Heebo', sans-serif !important; -webkit-font-smoothing: antialiased; }
+.main { background: #0B0D12; }
+.stApp { background: #0B0D12; }
 .block-container { padding: 0.9rem 2.2rem 2.4rem; max-width: 1800px; }
 
 /* Hide sidebar */
@@ -121,41 +121,41 @@ button[data-testid="collapsedControl"]    { display: none !important; }
 
 /* Cards */
 .card {
-    background: linear-gradient(135deg,#101828 0%,#0d141c 100%);
-    border: 1px solid #1E2832; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px;
+    background: #12151C;
+    border: 1px solid #232833; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px;
 }
 .card-sm {
-    background: #101828; border: 1px solid #1E2832; border-radius: 12px;
+    background: #12151C; border: 1px solid #232833; border-radius: 12px;
     padding: 12px 16px; margin-bottom: 8px;
 }
-.card-accent-green  { border-left: 3px solid #10b981 !important; }
-.card-accent-red    { border-left: 3px solid #ef4444 !important; }
+.card-accent-green  { border-left: 3px solid #22C55E !important; }
+.card-accent-red    { border-left: 3px solid #F05252 !important; }
 .card-accent-yellow { border-left: 3px solid #f59e0b !important; }
-.card-accent-blue   { border-left: 3px solid #3b82f6 !important; }
+.card-accent-blue   { border-left: 3px solid #60A5FA !important; }
 
 /* KPI tiles */
 .kpi-tile {
-    background: linear-gradient(160deg,#16202e 0%,#101828 100%);
-    border: 1px solid #243040; border-radius: 16px;
+    background: #12151C;
+    border: 1px solid #232833; border-radius: 14px;
     padding: 15px 12px 11px; text-align: center; overflow: hidden;
     transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 .kpi-tile:hover {
-    border-color: #f00069; transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(240,0,105,.16);
+    border-color: #3A4152; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
 }
-.kpi-label { font-size: .68rem; color: #a2b6df; text-transform: uppercase;
-             letter-spacing: .09em; font-weight: 700; margin-bottom: 4px; }
-.kpi-value { font-size: 1.55rem; font-weight: 800; color: #fffffe; line-height: 1.12;
+.kpi-label { font-size: .72rem; color: #8E97A8;
+             letter-spacing: .02em; font-weight: 600; margin-bottom: 4px; }
+.kpi-value { font-size: 1.5rem; font-weight: 700; font-feature-settings: 'tnum'; color: #F4F6FA; line-height: 1.12;
              letter-spacing: -.02em; }
-.kpi-delta-pos { font-size: .8rem; color: #10b981; font-weight: 700; margin-top: 2px; }
-.kpi-delta-neg { font-size: .8rem; color: #ef4444; font-weight: 700; margin-top: 2px; }
+.kpi-delta-pos { font-size: .8rem; color: #22C55E; font-weight: 700; margin-top: 2px; }
+.kpi-delta-neg { font-size: .8rem; color: #F05252; font-weight: 700; margin-top: 2px; }
 .kpi-spark { margin-top: 4px; opacity: .95; }
 
 /* ── Ticker tape ── */
 .tape-wrap {
-    overflow: hidden; background: linear-gradient(90deg,#101828,#16202e 50%,#101828);
-    border: 1px solid #243040; border-radius: 12px; margin: 2px 0 10px;
+    overflow: hidden; background: #12151C;
+    border: 1px solid #2A303C; border-radius: 12px; margin: 2px 0 10px;
     position: relative; height: 38px; display:flex; align-items:center;
 }
 .tape-track {
@@ -167,25 +167,25 @@ button[data-testid="collapsedControl"]    { display: none !important; }
     0%   { transform: translateX(0); }
     100% { transform: translateX(-100%); }
 }
-.tape-item { font-size: .82rem; font-weight: 700; color: #d5d4d0; }
-.tape-item .sym { color: #5DC7D6; margin-right: 7px; font-weight: 800; }
-.tape-item .up  { color: #10b981; }
-.tape-item .dn  { color: #ef4444; }
+.tape-item { font-size: .82rem; font-weight: 700; color: #CBD1DB; }
+.tape-item .sym { color: #7DD3FC; margin-right: 7px; font-weight: 800; }
+.tape-item .up  { color: #22C55E; }
+.tape-item .dn  { color: #F05252; }
 
 /* Indicator cards */
 .ind-card {
-    background: linear-gradient(160deg,#16202e 0%,#101828 100%);
-    border: 1px solid #243040; border-radius: 14px;
+    background: #12151C;
+    border: 1px solid #232833; border-radius: 14px;
     padding: 14px 16px; margin-bottom: 8px;
     transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 .ind-card:hover {
-    border-color: #f00069; transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(240,0,105,.14);
+    border-color: #3A4152; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
 }
-.ind-name  { font-size: .74rem; color: #a2b6df; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-.ind-value { font-size: 1.35rem; font-weight: 800; color: #fffffe; margin: 2px 0; }
-.ind-score-bar-bg   { background: #1E2832; border-radius: 99px; height: 6px; margin-top: 8px; }
+.ind-name  { font-size: .76rem; color: #8E97A8; font-weight: 600; letter-spacing: .01em; }
+.ind-value { font-size: 1.35rem; font-weight: 800; color: #F4F6FA; margin: 2px 0; }
+.ind-score-bar-bg   { background: #232833; border-radius: 99px; height: 6px; margin-top: 8px; }
 .ind-score-bar-fill { border-radius: 99px; height: 6px; }
 .ind-chip {
     display: inline-block; font-size: .64rem; font-weight: 800; padding: 2px 8px;
@@ -207,107 +207,106 @@ button[data-testid="collapsedControl"]    { display: none !important; }
     display: inline-block; font-size: .65rem; font-weight: 700; padding: 3px 10px;
     border-radius: 99px; text-transform: uppercase; letter-spacing: .06em;
 }
-.pill-green  { background: #10b98122; color: #10b981; }
-.pill-red    { background: #ef444422; color: #ef4444; }
+.pill-green  { background: #22C55E22; color: #22C55E; }
+.pill-red    { background: #F0525222; color: #F05252; }
 .pill-yellow { background: #f59e0b22; color: #f59e0b; }
-.pill-blue   { background: #3b82f622; color: #3b82f6; }
+.pill-blue   { background: #60A5FA22; color: #60A5FA; }
 .pill-gray   { background: #6b728022; color: #6b7280; }
-.pill-purple { background: #8b5cf622; color: #8b5cf6; }
+.pill-purple { background: #A78BFA22; color: #A78BFA; }
 
 /* Section headers */
 .section-title {
-    font-size: .72rem; font-weight: 800; color: #a2b6df; text-transform: uppercase;
-    letter-spacing: .14em; margin: 20px 0 12px; padding: 0 0 7px 12px;
-    border-bottom: 1px solid #1E2832; position: relative;
+    font-size: .95rem; font-weight: 650; color: #E6E9EF;
+    letter-spacing: -.005em; margin: 26px 0 12px; padding: 0 0 8px 12px;
+    border-bottom: 1px solid #232833; position: relative;
 }
 .section-title::before {
     content: ''; position: absolute; left: 0; top: 1px; bottom: 9px;
     width: 4px; border-radius: 4px;
-    background: linear-gradient(180deg,#f00069,#0CABC2);
+    background: #7C83FF;
 }
 
 /* Tabs */
-.stTabs [data-baseweb="tab-list"] { gap: 6px; background: #101828; border-bottom: 1px solid #1E2832;
+.stTabs [data-baseweb="tab-list"] { gap: 6px; background: #12151C; border-bottom: 1px solid #232833;
     padding: 4px 6px 0; border-radius: 14px 14px 0 0; position: sticky; top: 0; z-index: 50; }
 .stTabs [data-baseweb="tab"] { background: transparent; border-radius: 10px 10px 0 0;
-    padding: 12px 20px; font-weight: 700; font-size: .9rem; color: #a2b6df;
+    padding: 12px 20px; font-weight: 700; font-size: .9rem; color: #8E97A8;
     transition: color .15s ease, background .15s ease; }
-.stTabs [data-baseweb="tab"]:hover { color: #fffffe; background: #16202e; }
-.stTabs [aria-selected="true"] { background: #1a2332 !important; color: #fffffe !important;
-    border-top: 3px solid #f00069 !important; box-shadow: 0 -4px 18px rgba(240,0,105,.18); }
+.stTabs [data-baseweb="tab"]:hover { color: #F4F6FA; background: #161A22; }
+.stTabs [aria-selected="true"] { background: #1B202A !important; color: #F4F6FA !important;
+    border-top: 2px solid #7C83FF !important; }
 
 /* Input overrides */
 .stTextArea textarea, .stTextInput input {
-    background: #101828 !important; border: 1px solid #243040 !important;
-    border-radius: 10px !important; color: #fffffe !important; font-size: .85rem !important;
+    background: #12151C !important; border: 1px solid #2A303C !important;
+    border-radius: 10px !important; color: #F4F6FA !important; font-size: .85rem !important;
 }
 .stTextInput input:focus, .stTextArea textarea:focus {
-    border-color: #f00069 !important; box-shadow: 0 0 0 2px rgba(240,0,105,.18) !important;
+    border-color: #7C83FF !important; box-shadow: 0 0 0 2px rgba(124,131,255,.18) !important;
 }
 .stSelectbox div[data-baseweb="select"] > div {
-    background: #101828 !important; border: 1px solid #243040 !important; color: #fffffe !important;
+    background: #12151C !important; border: 1px solid #2A303C !important; color: #F4F6FA !important;
 }
 .stButton > button {
-    background: #1E2832 !important; color: #fffffe !important; border: 1px solid #2d3a4a !important;
+    background: #232833 !important; color: #F4F6FA !important; border: 1px solid #343B48 !important;
     border-radius: 10px !important; font-weight: 700 !important; font-size: .82rem !important;
     transition: all .15s ease !important;
 }
 .stButton > button:hover {
-    background: #f00069 !important; border-color: #f00069 !important; color: #fff !important;
-    box-shadow: 0 4px 16px rgba(240,0,105,.3) !important;
+    background: #262B47 !important; border-color: #7C83FF !important; color: #fff !important;
+    box-shadow: none !important;
 }
 
 /* DataFrame */
 .stDataFrame { border-radius: 14px !important; overflow: hidden; }
 .stDataFrame thead th {
-    background: #101828 !important; color: #a2b6df !important;
-    font-size: .72rem !important; text-transform: uppercase; font-weight: 700;
-    letter-spacing: .06em; border-bottom: 1px solid #1E2832 !important;
+    background: #12151C !important; color: #8E97A8 !important;
+    font-size: .76rem !important; font-weight: 600; border-bottom: 1px solid #232833 !important;
 }
-.stDataFrame tbody tr { border-bottom: 1px solid #1E2832 !important; }
-.stDataFrame tbody tr:hover { background: #1a2332 !important; }
-.stDataFrame tbody td { color: #fffffe !important; font-size: .85rem !important; }
+.stDataFrame tbody tr { border-bottom: 1px solid #232833 !important; }
+.stDataFrame tbody tr:hover { background: #1B202A !important; }
+.stDataFrame tbody td { color: #F4F6FA !important; font-size: .85rem !important; }
 
 /* AI chat */
 .ai-message {
-    background: linear-gradient(135deg,#0f172a,#111827); border: 1px solid #1e3a5f;
+    background: linear-gradient(135deg,#0f172a,#12151C); border: 1px solid #1e3a5f;
     border-radius: 12px; padding: 16px 20px; margin-bottom: 10px;
-    border-left: 3px solid #3b82f6;
+    border-left: 3px solid #60A5FA;
 }
 .ai-question {
-    background: #111827; border: 1px solid #1e2533; border-radius: 12px;
-    padding: 14px 18px; margin-bottom: 8px; border-left: 3px solid #8b5cf6;
+    background: #12151C; border: 1px solid #232833; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 8px; border-left: 3px solid #A78BFA;
     font-size: .88rem; color: #d1d5db;
 }
 
 /* Metric overrides */
-div[data-testid="stMetricValue"]  { font-size: 1.3rem !important; font-weight: 800 !important; color: #f1f5f9 !important; }
-div[data-testid="stMetricLabel"]  { font-size: .72rem !important; color: #6b7280 !important; text-transform: uppercase; }
+div[data-testid="stMetricValue"]  { font-size: 1.35rem !important; font-weight: 700 !important; font-feature-settings: 'tnum'; color: #f1f5f9 !important; }
+div[data-testid="stMetricLabel"]  { font-size: .78rem !important; color: #8E97A8 !important; }
 div[data-testid="stMetricDelta"]  { font-size: .8rem !important; font-weight: 600 !important; }
 
 /* Radio buttons */
 .stRadio > div { gap: 8px; }
-.stRadio label { background: #101828; border: 1px solid #243040; border-radius: 10px;
-    padding: 6px 16px !important; color: #a2b6df !important; font-weight: 600 !important;
+.stRadio label { background: #12151C; border: 1px solid #2A303C; border-radius: 10px;
+    padding: 6px 16px !important; color: #8E97A8 !important; font-weight: 600 !important;
     font-size: .8rem !important; transition: all .15s ease; }
-.stRadio label:has(input:checked) { background: #2a1020 !important;
-    border-color: #f00069 !important; color: #fffffe !important; }
+.stRadio label:has(input:checked) { background: #1E2140 !important;
+    border-color: #7C83FF !important; color: #F4F6FA !important; }
 
 /* Expander */
 .streamlit-expanderHeader, [data-testid="stExpander"] summary {
-    background: #101828 !important; border-radius: 12px !important;
-    font-weight: 700 !important; color: #a2b6df !important;
+    background: #12151C !important; border-radius: 12px !important;
+    font-weight: 700 !important; color: #8E97A8 !important;
 }
 [data-testid="stExpander"] {
-    border: 1px solid #1E2832 !important; border-radius: 14px !important;
-    background: #0f1622 !important;
+    border: 1px solid #232833 !important; border-radius: 14px !important;
+    background: #0F1217 !important;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #0d141c; }
-::-webkit-scrollbar-thumb { background: #243040; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #f00069; }
+::-webkit-scrollbar-track { background: #0B0D12; }
+::-webkit-scrollbar-thumb { background: #2A303C; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3A4152; }
 
 /* ── Navigation: horizontal radios rendered as pills (RTL) ── */
 div[data-testid="stRadio"]:has(input[name*="nav_"]) > div[role="radiogroup"],
@@ -315,19 +314,23 @@ div.st-key-nav_area div[role="radiogroup"] { direction: rtl; }
 div[role="radiogroup"][aria-label] { gap: 8px; }
 div[data-testid="stRadio"] div[role="radiogroup"] { flex-direction: row-reverse; justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label {
-    background: #0f1622; border: 1px solid #1E2832; border-radius: 999px;
+    background: #0F1217; border: 1px solid #232833; border-radius: 999px;
     padding: 6px 16px !important; margin: 0 !important; cursor: pointer; transition: all .15s;
 }
-div[data-testid="stRadio"] div[role="radiogroup"] > label:hover { border-color: #5DC7D6; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label:hover { border-color: #3A4152; color: #F4F6FA !important; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child { display: none; }
 div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
-    background: linear-gradient(90deg, rgba(240,0,105,.18), rgba(93,199,214,.18));
-    border-color: #f00069; color: #fffffe; font-weight: 700;
+    background: #1E2140;
+    border-color: #7C83FF; color: #F4F6FA; font-weight: 600;
 }
 .block-container { padding-top: 1.2rem !important; }
 .element-container:has(iframe[src*="streamlit_autorefresh"]) { display: none !important; }
 div[data-testid="stRadio"]:has(input[name*="nav_sub"]) label, div.row-widget.stRadio:nth-of-type(2) label { font-size: .82rem; }
-.nav-sep { height: 1px; background: #1E2832; margin: 4px 0 14px; }
+div[data-testid="stMetric"] {
+    background: #12151C; border: 1px solid #232833; border-radius: 12px; padding: 12px 16px;
+}
+.rtl-line { direction: rtl; text-align: right; }
+.nav-sep { height: 1px; background: #232833; margin: 4px 0 14px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -482,10 +485,10 @@ def fmt_big(n):
 
 def color_pct(v):
     if isinstance(v, (int, float)):
-        return "#10b981" if v >= 0 else "#ef4444"
+        return "#22C55E" if v >= 0 else "#F05252"
     return "#6b7280"
 
-def svg_spark(series, color: str = "#3b82f6", w: int = 110, h: int = 26) -> str:
+def svg_spark(series, color: str = "#60A5FA", w: int = 110, h: int = 26) -> str:
     """Tiny inline SVG sparkline from a numeric series — zero dependencies."""
     try:
         vals = [float(v) for v in series if v is not None and v == v]  # drop NaN
@@ -567,23 +570,21 @@ title_col, pills_col = st.columns([3, 5])
 
 with title_col:
     st.markdown(f"""
-    <div style='padding:6px 0 2px'>
-        <div style='font-size:1.55rem;font-weight:800;letter-spacing:-.03em'>
-            <span>📊</span>
-            <span style='background:linear-gradient(90deg,#fffffe 30%,#5DC7D6 70%,#f00069 100%);
-                    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-                    background-clip:text'>Markets Intelligence</span>
-        </div>
-        <div style='font-size:.72rem;color:#a2b6df;margin-top:3px'>
-            {now.strftime('%A %d %b %Y')} &nbsp;•&nbsp; {now.strftime('%H:%M:%S')} ET &nbsp;•&nbsp;
-            <span style='color:#10b981'>● LIVE</span> auto-refresh {LIVE_REFRESH_SEC}s
+    <div style='padding:4px 0 2px;display:flex;align-items:center;gap:12px'>
+        <div style='width:34px;height:34px;border-radius:10px;background:#1E2140;border:1px solid #2F3566;
+                    display:flex;align-items:center;justify-content:center;color:#A5ABFF;font-weight:700;font-size:1rem'>◆</div>
+        <div>
+            <div style='font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:#F4F6FA'>Markets Intelligence</div>
+            <div style='font-size:.74rem;color:#8E97A8;margin-top:1px'>
+                <span style='color:#22C55E'>●</span> {now.strftime('%d.%m.%Y · %H:%M')} ET
+            </div>
         </div>
     </div>""", unsafe_allow_html=True)
 
 with pills_col:
     _off = [n for n, ok in [("FRED", fred_live), ("AI", ai_ok)] if not ok]
     if _off:
-        st.markdown(f"<div style='padding-top:16px;text-align:right;font-size:.72rem;color:#6b7280'>"
+        st.markdown(f"<div dir='rtl' style='padding-top:16px;text-align:right;font-size:.72rem;color:#6b7280'>"
                     f"מקורות לא פעילים: {', '.join(_off)}</div>", unsafe_allow_html=True)
 
 
@@ -668,13 +669,13 @@ if _area == "🌍 שוק":
         vix_prev = float(_hdr_vix["VIX"].iloc[-2]) if len(_hdr_vix)>1 else vix_val
         vix_chg  = vix_val - vix_prev
         vix_rgm  = "EXTREME FEAR" if vix_val>30 else "FEAR" if vix_val>20 else "NORMAL" if vix_val>15 else "COMPLACENT"
-        vc = "#ef4444" if vix_val>25 else "#f59e0b" if vix_val>18 else "#10b981"
+        vc = "#F05252" if vix_val>25 else "#f59e0b" if vix_val>18 else "#22C55E"
         _vspk = svg_spark(_intraday.get("^VIX", []), vc)
         st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {vc}'>
             <div class='kpi-label'>VIX Fear Index</div>
             <div class='kpi-value' style='color:{vc}'>{vix_val:.2f}</div>
             <div style='font-size:.72rem;color:{vc};font-weight:700'>
-                {vix_rgm} &nbsp;<span style='color:{"#10b981" if vix_chg<0 else "#ef4444"}'>{vix_chg:+.2f}</span>
+                {vix_rgm} &nbsp;<span style='color:{"#22C55E" if vix_chg<0 else "#F05252"}'>{vix_chg:+.2f}</span>
             </div>
             {_vspk}
         </div>""", unsafe_allow_html=True)
@@ -709,7 +710,7 @@ if _area == "🌍 שוק":
     for col, (lbl, val) in zip(r2[:2], _bc_data):
         with col:
             if val is not None:
-                bc = "#10b981" if val>70 else "#f59e0b" if val>50 else "#ef4444"
+                bc = "#22C55E" if val>70 else "#f59e0b" if val>50 else "#F05252"
                 bl = "HEALTHY" if val>70 else "NEUTRAL" if val>50 else "WEAK"
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {bc}'>
                     <div class='kpi-label'>{lbl}</div>
@@ -725,7 +726,7 @@ if _area == "🌍 שוק":
             d = _cta_data.get(asset_key) if _cta_data else None
             if d:
                 exp = d["exposure"]; reg = d["regime"]
-                cc = "#10b981" if exp>20 else "#ef4444" if exp<-20 else "#f59e0b"
+                cc = "#22C55E" if exp>20 else "#F05252" if exp<-20 else "#f59e0b"
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {cc}'>
                     <div class='kpi-label'>{lbl}</div>
                     <div class='kpi-value' style='color:{cc}'>{exp:+.0f}</div>
@@ -836,23 +837,23 @@ def render_deep_dive(ticker: str, entry_px: float | None = None, entry_note: str
             rel = (r - rs) if (r is not None and rs is not None) else None
             r_s   = f"{r:+.1f}%" if r is not None else "—"
             rel_s = f"{rel:+.1f}pp" if rel is not None else "—"
-            rows_m.append((f"{lbl} Return", r_s, "#10b981" if (r or 0) >= 0 else "#ef4444"))
-            rows_m.append((f"{lbl} vs SPY", rel_s, "#10b981" if (rel or 0) >= 0 else "#ef4444"))
+            rows_m.append((f"{lbl} Return", r_s, "#22C55E" if (r or 0) >= 0 else "#F05252"))
+            rows_m.append((f"{lbl} vs SPY", rel_s, "#22C55E" if (rel or 0) >= 0 else "#F05252"))
         for n in (20, 50, 100, 200):
             if len(s) >= n:
                 ma = float(s.tail(n).mean())
                 dist = (px / ma - 1) * 100
-                rows_m.append((f"vs SMA {n}", f"{dist:+.1f}%", "#10b981" if dist >= 0 else "#ef4444"))
+                rows_m.append((f"vs SMA {n}", f"{dist:+.1f}%", "#22C55E" if dist >= 0 else "#F05252"))
         if rsi == rsi:
-            rows_m.append(("RSI 14", f"{rsi:.0f}", "#ef4444" if rsi > 70 else "#0CABC2" if rsi < 30 else "#a2b6df"))
+            rows_m.append(("RSI 14", f"{rsi:.0f}", "#F05252" if rsi > 70 else "#38BDF8" if rsi < 30 else "#8E97A8"))
         if vol is not None:
-            rows_m.append(("Ann. Vol", f"{vol:.0f}%", "#a2b6df"))
-        rows_m.append(("Max DD", f"{dd:.0f}%", "#ef4444"))
+            rows_m.append(("Ann. Vol", f"{vol:.0f}%", "#8E97A8"))
+        rows_m.append(("Max DD", f"{dd:.0f}%", "#F05252"))
 
         _mx_html = "".join(
             f"<div style='display:flex;justify-content:space-between;padding:5px 0;"
-            f"border-bottom:1px solid #1E2832;font-size:.78rem'>"
-            f"<span style='color:#a2b6df'>{l}</span>"
+            f"border-bottom:1px solid #232833;font-size:.78rem'>"
+            f"<span style='color:#8E97A8'>{l}</span>"
             f"<span style='color:{c};font-weight:700'>{v}</span></div>"
             for l, v, c in rows_m
         )
@@ -916,8 +917,8 @@ def render_sector_ratings():
                     _fill = int(_d["total"] / 10 * 100)
                     st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_v["color"]};padding:11px 8px 8px'>
                         <div class='kpi-label'>{_name}</div>
-                        <div class='kpi-value' style='color:{_v["color"]};font-size:1.45rem'>{_d["total"]}<span style='font-size:.8rem;color:#475467'>/10</span></div>
-                        <div style='background:#1E2832;border-radius:99px;height:5px;margin:6px 8px 4px'>
+                        <div class='kpi-value' style='color:{_v["color"]};font-size:1.45rem'>{_d["total"]}<span style='font-size:.8rem;color:#5B6475'>/10</span></div>
+                        <div style='background:#232833;border-radius:99px;height:5px;margin:6px 8px 4px'>
                             <div style='background:{_v["color"]};height:5px;border-radius:99px;width:{_fill}%'></div>
                         </div>
                         <div style='font-size:.6rem;color:{_v["color"]};font-weight:700'>{_v["emoji"]} {_v["label"].split("—")[0].strip()}</div>
@@ -934,17 +935,17 @@ def render_sector_ratings():
                 <div style='display:flex;align-items:center;gap:14px;flex-wrap:wrap'>
                     <span style='font-size:1.9rem'>{_v["emoji"]}</span>
                     <div>
-                        <div style='font-size:1.25rem;font-weight:800;color:#fffffe'>{_sel}
-                            <span style='background:#1E2832;color:#a2b6df;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:8px'>{_d["etf"]}</span>
+                        <div style='font-size:1.25rem;font-weight:800;color:#F4F6FA'>{_sel}
+                            <span style='background:#232833;color:#8E97A8;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-left:8px'>{_d["etf"]}</span>
                         </div>
                         <div style='font-size:.85rem;color:{_v["color"]};font-weight:700;margin-top:2px'>{_v["label"]} • Score {_d["total"]}/10</div>
                     </div>
                     <div style='margin-left:auto;text-align:right'>
-                        <div style='font-size:.68rem;color:#475467;text-transform:uppercase;font-weight:700'>Price</div>
-                        <div style='font-size:1.2rem;font-weight:800;color:#fffffe'>${_d["price"]:,.2f}</div>
+                        <div style='font-size:.68rem;color:#5B6475;text-transform:uppercase;font-weight:700'>Price</div>
+                        <div style='font-size:1.2rem;font-weight:800;color:#F4F6FA'>${_d["price"]:,.2f}</div>
                     </div>
                 </div>
-                <div style='font-size:.86rem;color:#a2b6df;line-height:1.75;margin-top:12px'>{_d["situation"]}</div>
+                <div style='font-size:.86rem;color:#8E97A8;line-height:1.75;margin-top:12px'>{_d["situation"]}</div>
             </div>""", unsafe_allow_html=True)
 
             # Score components as chips
@@ -955,10 +956,10 @@ def render_sector_ratings():
                 ("YoY Trend",      _d["score_yoy"], 3),
                 ("Above 200-D MA", _d["score_abs"], 3),
             ]):
-                _cc2 = "#10b981" if _pts == _max else "#ef4444" if _pts == 0 else "#f59e0b"
+                _cc2 = "#22C55E" if _pts == _max else "#F05252" if _pts == 0 else "#f59e0b"
                 _cc.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_cc2}'>
                     <div class='kpi-label'>{_lbl}</div>
-                    <div class='kpi-value' style='color:{_cc2};font-size:1.3rem'>{_pts}<span style='font-size:.75rem;color:#475467'>/{_max}</span></div>
+                    <div class='kpi-value' style='color:{_cc2};font-size:1.3rem'>{_pts}<span style='font-size:.75rem;color:#5B6475'>/{_max}</span></div>
                     <div style='font-size:.66rem;color:{_cc2};font-weight:700'>{"✅ EARNED" if _pts == _max else "❌ MISSED"}</div>
                 </div>""", unsafe_allow_html=True)
 
@@ -971,7 +972,7 @@ def render_sector_ratings():
                 ("Max Drawdown", _d.get("max_drawdown"), "%"),
             ]):
                 if isinstance(_val, (int, float)):
-                    _c = "#10b981" if _val >= 0 else "#ef4444"
+                    _c = "#22C55E" if _val >= 0 else "#F05252"
                     _sc.markdown(f"""<div class='kpi-tile' style='padding:10px 6px 8px'>
                         <div class='kpi-label' style='font-size:.58rem'>{_lbl}</div>
                         <div style='font-size:1.02rem;font-weight:800;color:{_c}'>{_val:+.1f}{_sfx}</div>
@@ -979,7 +980,7 @@ def render_sector_ratings():
                 else:
                     _sc.markdown(f"""<div class='kpi-tile' style='padding:10px 6px 8px'>
                         <div class='kpi-label' style='font-size:.58rem'>{_lbl}</div>
-                        <div style='font-size:1.02rem;font-weight:800;color:#475467'>—</div>
+                        <div style='font-size:1.02rem;font-weight:800;color:#5B6475'>—</div>
                     </div>""", unsafe_allow_html=True)
 
             st.plotly_chart(
@@ -995,10 +996,10 @@ def render_sector_ratings():
 # PLOTLY CHART STUDIO — publish charts to the user's Plotly account
 # ══════════════════════════════════════════════════════════════════════════════
 if _view == "export":
-    st.markdown("""<div class='card-sm' style='font-size:.8rem;color:#a2b6df;line-height:1.8'>
-        Export any dashboard chart as a <b style='color:#5DC7D6'>standalone interactive HTML file</b> —
+    st.markdown("""<div class='card-sm' style='font-size:.8rem;color:#8E97A8;line-height:1.8'>
+        Export any dashboard chart as a <b style='color:#7DD3FC'>standalone interactive HTML file</b> —
         full hover/zoom/pan, opens in any browser, no account needed. Send it to anyone or embed it in
-        a site. <span style='color:#475467'>(Plotly discontinued Chart Studio uploads; your Plotly Cloud
+        a site. <span style='color:#5B6475'>(Plotly discontinued Chart Studio uploads; your Plotly Cloud
         account hosts Dash apps instead — this export gives the same one-chart shareability.)</span>
     </div>""", unsafe_allow_html=True)
 
@@ -1084,7 +1085,7 @@ if _view == "macro":
                             <div style='font-size:.85rem;color:#9ca3af;margin-top:4px'>
                                 Score: <b style='color:#f1f5f9'>{total}/70</b> &nbsp;({pct*100:.0f}%)
                             </div>
-                            <div style='background:#1e2533;border-radius:99px;height:8px;width:100%;margin-top:10px'>
+                            <div style='background:#232833;border-radius:99px;height:8px;width:100%;margin-top:10px'>
                                 <div style='background:{regime_bdr};width:{int(pct*100)}%;height:8px;border-radius:99px'></div>
                             </div>
                         </div>
@@ -1092,11 +1093,11 @@ if _view == "macro":
 
                     st.markdown("<div class='card-sm' style='margin-top:10px'><div style='font-size:.68rem;color:#6b7280;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px'>Regime Scale</div>", unsafe_allow_html=True)
                     for rng, lbl, col in [
-                        ("56–70","Too Hot — Fed Tightens","#ef4444"),
+                        ("56–70","Too Hot — Fed Tightens","#F05252"),
                         ("42–55","Warm — Growth Solid","#f59e0b"),
-                        ("28–41","Neutral — Mixed Signals","#3b82f6"),
+                        ("28–41","Neutral — Mixed Signals","#60A5FA"),
                         ("14–27","Cool — Slowing","#6366f1"),
-                        ("0–13", "Too Cold — Fed Eases","#10b981"),
+                        ("0–13", "Too Cold — Fed Eases","#22C55E"),
                     ]:
                         hi = " ← YOU ARE HERE" if interp["color"]==col else ""
                         st.markdown(f"""<div style='display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.78rem'>
@@ -1110,7 +1111,7 @@ if _view == "macro":
                 ind_cols = st.columns(4)
                 for i, s in enumerate(scores):
                     sc_pct = s.total / 10
-                    bc = "#10b981" if sc_pct>=.7 else "#f59e0b" if sc_pct>=.4 else "#ef4444"
+                    bc = "#22C55E" if sc_pct>=.7 else "#f59e0b" if sc_pct>=.4 else "#F05252"
                     checks = [
                         ("3M Trend",   s.score_3m,  2),
                         ("6M Trend",   s.score_6m,  2),
@@ -1118,8 +1119,8 @@ if _view == "macro":
                         ("Threshold",  s.score_abs, 3),
                     ]
                     checks_html = "".join([
-                        f"<span class='ind-chip' style='background:{'#10b98122' if v else '#ef444418'};"
-                        f"color:{'#10b981' if v else '#ef4444'}'>"
+                        f"<span class='ind-chip' style='background:{'#22C55E22' if v else '#F0525218'};"
+                        f"color:{'#22C55E' if v else '#F05252'}'>"
                         f"{'✓' if v else '✗'} {l} {'+' + str(mx) if v else '0'}/{mx}</span>"
                         for l, v, mx in checks
                     ])
@@ -1181,7 +1182,7 @@ if _view == "macro":
             </div>""", unsafe_allow_html=True)
         with _yc_cols[4]:
             _sv = float(_s2510.iloc[-1]) if _s2510 is not None else None
-            _sc = "#ef4444" if _inv else "#10b981"
+            _sc = "#F05252" if _inv else "#22C55E"
             st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_sc}'>
                 <div class='kpi-label'>2s10s Spread</div>
                 <div class='kpi-value' style='font-size:1.3rem;color:{_sc}'>{_sv:+.2f}pp</div>
@@ -1189,7 +1190,7 @@ if _view == "macro":
             </div>""", unsafe_allow_html=True)
         with _yc_cols[5]:
             _sv3 = float(_s3m10.iloc[-1]) if _s3m10 is not None else None
-            _sc3 = "#ef4444" if (_sv3 is not None and _sv3 < 0) else "#10b981"
+            _sc3 = "#F05252" if (_sv3 is not None and _sv3 < 0) else "#22C55E"
             st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_sc3}'>
                 <div class='kpi-label'>3m10y Spread</div>
                 <div class='kpi-value' style='font-size:1.3rem;color:{_sc3}'>{_sv3:+.2f}pp</div>
@@ -1247,20 +1248,20 @@ if _view == "watch":
 
         tc = st.columns(4)
         with tc[0]:
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid #10b981'>
+            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid #22C55E'>
                 <div class='kpi-label'>Advancing</div>
-                <div class='kpi-value' style='color:#10b981'>{pos_count}</div>
-                <div style='font-size:.7rem;color:#10b981'>stocks up today</div>
+                <div class='kpi-value' style='color:#22C55E'>{pos_count}</div>
+                <div style='font-size:.7rem;color:#22C55E'>stocks up today</div>
             </div>""", unsafe_allow_html=True)
         with tc[1]:
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid #ef4444'>
+            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid #F05252'>
                 <div class='kpi-label'>Declining</div>
-                <div class='kpi-value' style='color:#ef4444'>{neg_count}</div>
-                <div style='font-size:.7rem;color:#ef4444'>stocks down today</div>
+                <div class='kpi-value' style='color:#F05252'>{neg_count}</div>
+                <div style='font-size:.7rem;color:#F05252'>stocks down today</div>
             </div>""", unsafe_allow_html=True)
         with tc[2]:
             if best is not None:
-                bc = "#10b981"
+                bc = "#22C55E"
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {bc}'>
                     <div class='kpi-label'>Best: {best["Ticker"]}</div>
                     <div class='kpi-value' style='color:{bc}'>{best["Change %"]:+.2f}%</div>
@@ -1268,7 +1269,7 @@ if _view == "watch":
                 </div>""", unsafe_allow_html=True)
         with tc[3]:
             if worst is not None:
-                rc = "#ef4444"
+                rc = "#F05252"
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {rc}'>
                     <div class='kpi-label'>Worst: {worst["Ticker"]}</div>
                     <div class='kpi-value' style='color:{rc}'>{worst["Change %"]:+.2f}%</div>
@@ -1306,7 +1307,7 @@ if _view == "watch":
             def _fmt_chg(v):
                 if not isinstance(v, (int, float)) or v != v:
                     return "—"
-                col = "color:#10b981" if v >= 0 else "color:#ef4444"
+                col = "color:#22C55E" if v >= 0 else "color:#F05252"
                 return f'<span style="{col};font-weight:700">{v:+.2f}%</span>'
 
             def _num(x):
@@ -1322,11 +1323,11 @@ if _view == "watch":
                 chgp   = _num(row.get("Change %"))
                 chgp_s = f"{chgp:+.2f}%" if chgp is not None else "—"
                 chg_s  = f"{chg:+.2f}" if chg is not None else "—"
-                chg_c  = "#10b981" if (chgp or 0) >= 0 else "#ef4444"
+                chg_c  = "#22C55E" if (chgp or 0) >= 0 else "#F05252"
                 rs_s   = ""
                 if rs_col and rs_col[0] in row:
                     rv = _num(row[rs_col[0]])
-                    rs_c = "#10b981" if (rv or 0) >= 0 else "#ef4444"
+                    rs_c = "#22C55E" if (rv or 0) >= 0 else "#F05252"
                     rs_s = f'<td style="color:{rs_c};font-weight:600;padding:8px 10px">{rv:+.2f}</td>' if rv is not None else '<td style="color:#6b7280;padding:8px 10px">—</td>'
                 vol_s = ""
                 if "Volume" in row:
@@ -1334,7 +1335,7 @@ if _view == "watch":
                     vol_s = f'<td style="color:#9ca3af;padding:8px 10px">{int(v):,}</td>' if v else '<td style="color:#4b5563;padding:8px 10px">—</td>'
 
                 row_bg = "rgba(16,185,129,0.04)" if (chgp or 0) >= 0 else "rgba(239,68,68,0.04)"
-                rows_html.append(f"""<tr style='background:{row_bg};border-bottom:1px solid #1e2533'>
+                rows_html.append(f"""<tr style='background:{row_bg};border-bottom:1px solid #232833'>
                     <td style='padding:8px 10px;font-weight:700;color:#f1f5f9'>{ticker}</td>
                     <td style='padding:8px 10px;color:#f1f5f9;font-weight:600'>{price}</td>
                     <td style='padding:8px 10px;color:{chg_c};font-weight:600'>{chg_s}</td>
@@ -1346,10 +1347,10 @@ if _view == "watch":
             vol_header = '<th style="padding:8px 10px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase">Volume</th>' if "Volume" in merged.columns else ""
 
             st.markdown(f"""
-            <div style='border-radius:12px;overflow:hidden;border:1px solid #1e2533'>
-            <table style='width:100%;border-collapse:collapse;background:#111827'>
+            <div style='border-radius:12px;overflow:hidden;border:1px solid #232833'>
+            <table style='width:100%;border-collapse:collapse;background:#12151C'>
                 <thead>
-                <tr style='background:#0d1117;border-bottom:1px solid #1e2533'>
+                <tr style='background:#0B0D12;border-bottom:1px solid #232833'>
                     <th style='padding:8px 10px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>Ticker</th>
                     <th style='padding:8px 10px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>Price</th>
                     <th style='padding:8px 10px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>Change</th>
@@ -1370,8 +1371,8 @@ if _view == "watch":
             st.dataframe(
                 _rs_view.style
                     .format("{:+.2f}", na_rep="—")
-                    .map(lambda v: "color:#10b981;font-weight:700" if isinstance(v,(int,float)) and v >= 0
-                         else ("color:#ef4444;font-weight:700" if isinstance(v,(int,float)) else "color:#475467")),
+                    .map(lambda v: "color:#22C55E;font-weight:700" if isinstance(v,(int,float)) and v >= 0
+                         else ("color:#F05252;font-weight:700" if isinstance(v,(int,float)) else "color:#5B6475")),
                 use_container_width=True, height=min(420, 38 * (len(_rs_view) + 1)),
             )
 
@@ -1388,9 +1389,9 @@ if _view == "watch":
         _deep_t = st.session_state.get("wl_deep_ticker")
         if _deep_t:
             _dd_meta = MASTER_WATCHLIST.get(_deep_t, {})
-            st.markdown(f"""<div class='card' style='border-left:4px solid #f00069;margin-top:10px;padding:14px 20px'>
-                <span style='font-size:1.15rem;font-weight:800;color:#fffffe'>🔬 {_deep_t}</span>
-                <span style='color:#a2b6df;font-size:.82rem;margin-left:10px'>{_dd_meta.get("name","")}
+            st.markdown(f"""<div class='card' style='border-left:4px solid #7C83FF;margin-top:10px;padding:14px 20px'>
+                <span style='font-size:1.15rem;font-weight:800;color:#F4F6FA'>🔬 {_deep_t}</span>
+                <span style='color:#8E97A8;font-size:.82rem;margin-left:10px'>{_dd_meta.get("name","")}
                 {("· " + _dd_meta["sector"]) if _dd_meta.get("sector") else ""}
                 {("· Tier " + str(_dd_meta["tier"])) if _dd_meta.get("tier") else ""}</span>
             </div>""", unsafe_allow_html=True)
@@ -1450,17 +1451,17 @@ if _view == "sectors":
         rows_html = []
         for rank, (_, row) in enumerate(ranked.iterrows(), 1):
             chgp   = row.get("Change %", 0)
-            chg_c  = "#10b981" if isinstance(chgp,(int,float)) and chgp>=0 else "#ef4444"
+            chg_c  = "#22C55E" if isinstance(chgp,(int,float)) and chgp>=0 else "#F05252"
             arrow  = "▲" if isinstance(chgp,(int,float)) and chgp>=0 else "▼"
             price  = f"${row.get('Price',0):,.2f}" if isinstance(row.get('Price'),(int,float)) else "—"
             bar_w  = min(abs(chgp)*10, 100) if isinstance(chgp,(int,float)) else 0
-            rows_html.append(f"""<tr style='border-bottom:1px solid #1e2533'>
+            rows_html.append(f"""<tr style='border-bottom:1px solid #232833'>
                 <td style='padding:8px 10px;color:#6b7280;font-size:.8rem'>#{rank}</td>
                 <td style='padding:8px 10px;font-weight:700;color:#f1f5f9'>{row["Ticker"]}</td>
                 <td style='padding:8px 10px;color:#9ca3af'>{price}</td>
                 <td style='padding:8px 14px;min-width:180px'>
                     <div style='display:flex;align-items:center;gap:8px'>
-                        <div style='background:#1e2533;border-radius:4px;height:6px;width:100px;flex-shrink:0'>
+                        <div style='background:#232833;border-radius:4px;height:6px;width:100px;flex-shrink:0'>
                             <div style='background:{chg_c};height:6px;border-radius:4px;width:{bar_w:.0f}px'></div>
                         </div>
                         <span style='color:{chg_c};font-weight:700;font-size:.85rem'>{arrow} {abs(chgp):.2f}%</span>
@@ -1469,9 +1470,9 @@ if _view == "sectors":
             </tr>""")
 
         st.markdown(f"""
-        <div style='border-radius:12px;overflow:hidden;border:1px solid #1e2533'>
-        <table style='width:100%;border-collapse:collapse;background:#111827'>
-            <thead><tr style='background:#0d1117;border-bottom:1px solid #1e2533'>
+        <div style='border-radius:12px;overflow:hidden;border:1px solid #232833'>
+        <table style='width:100%;border-collapse:collapse;background:#12151C'>
+            <thead><tr style='background:#0B0D12;border-bottom:1px solid #232833'>
                 <th style='padding:8px 10px;color:#6b7280;font-size:.72rem;font-weight:700;text-align:left'>#</th>
                 <th style='padding:8px 10px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>Ticker</th>
                 <th style='padding:8px 10px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>Price</th>
@@ -1521,22 +1522,22 @@ if _view == "sectors":
                 if pd.isna(v):
                     td_html += "<td style='padding:10px 14px;color:#4b5563'>—</td>"
                 else:
-                    c = "#10b981" if v >= 0 else "#ef4444"
+                    c = "#22C55E" if v >= 0 else "#F05252"
                     bar_w = min(abs(v) * 12, 80)
                     td_html += f"""<td style='padding:10px 14px'>
                         <div style='display:flex;align-items:center;gap:8px'>
-                            <div style='background:#1e2533;border-radius:3px;height:6px;width:80px;flex-shrink:0'>
+                            <div style='background:#232833;border-radius:3px;height:6px;width:80px;flex-shrink:0'>
                                 <div style='background:{c};height:6px;border-radius:3px;width:{bar_w:.0f}px'></div>
                             </div>
                             <span style='color:{c};font-weight:700;font-size:.85rem'>{v:+.2f}%</span>
                         </div>
                     </td>"""
-            sec_rows_html.append(f"<tr style='border-bottom:1px solid #1e2533'>{td_html}</tr>")
+            sec_rows_html.append(f"<tr style='border-bottom:1px solid #232833'>{td_html}</tr>")
 
         st.markdown(f"""
-        <div style='border-radius:12px;overflow:hidden;border:1px solid #1e2533'>
-        <table style='width:100%;border-collapse:collapse;background:#111827'>
-            <thead><tr style='background:#0d1117;border-bottom:1px solid #1e2533'>
+        <div style='border-radius:12px;overflow:hidden;border:1px solid #232833'>
+        <table style='width:100%;border-collapse:collapse;background:#12151C'>
+            <thead><tr style='background:#0B0D12;border-bottom:1px solid #232833'>
                 <th style='padding:10px 14px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>Sector</th>
                 {''.join(f"<th style='padding:10px 14px;color:#9ca3af;font-size:.72rem;font-weight:700;text-transform:uppercase;text-align:left'>{c.replace(' %','')}</th>" for c in pivot.columns)}
             </tr></thead>
@@ -1559,14 +1560,14 @@ if _view == "breadth":
         n    = breadth.get("sample_size", 0)
         combined = (p50 + p200) / 2
 
-        def bc(p):  return "#10b981" if p>70 else "#f59e0b" if p>50 else "#ef4444"
+        def bc(p):  return "#22C55E" if p>70 else "#f59e0b" if p>50 else "#F05252"
         def bl(p):  return "Healthy" if p>70 else "Neutral" if p>50 else "Caution" if p>30 else "Breakdown"
 
         bc4 = st.columns(4)
         for col, lbl, val in zip(bc4, ["Above 50-Day MA","Above 200-Day MA","Sample Universe","Composite Health"],
                                        [p50, p200, n, combined]):
             with col:
-                c = bc(val) if lbl != "Sample Universe" else "#3b82f6"
+                c = bc(val) if lbl != "Sample Universe" else "#60A5FA"
                 lb = bl(val) if lbl not in ("Sample Universe","Composite Health") else ("stocks" if lbl == "Sample Universe" else bl(combined))
                 vfmt = f"{val:.0f}%" if lbl != "Sample Universe" else str(int(val))
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {c}'>
@@ -1584,7 +1585,7 @@ if _view == "breadth":
                     <span style='font-size:.85rem;color:#d1d5db;font-weight:600'>{lbl}</span>
                     <span style='font-size:.85rem;color:{c};font-weight:700'>{val}%</span>
                 </div>
-                <div style='background:#1e2533;border-radius:99px;height:10px'>
+                <div style='background:#232833;border-radius:99px;height:10px'>
                     <div style='background:{c};width:{val}%;height:10px;border-radius:99px'></div>
                 </div>
             </div>""", unsafe_allow_html=True)
@@ -1619,7 +1620,7 @@ if _view == "breadth":
         hv = float(vix_df["VIX"].tail(252).max())
         lv = float(vix_df["VIX"].tail(252).min())
         vr = "EXTREME FEAR" if cv>30 else "FEAR" if cv>20 else "NORMAL" if cv>15 else "COMPLACENT"
-        vc = "#ef4444" if cv>30 else "#f59e0b" if cv>20 else "#10b981"
+        vc = "#F05252" if cv>30 else "#f59e0b" if cv>20 else "#22C55E"
 
         section("VIX Fear Index — Current Reading")
         v5 = st.columns(5)
@@ -1634,7 +1635,7 @@ if _view == "breadth":
                     <div style='font-size:.7rem;color:{vc};font-weight:700'>{vr}</div>
                 </div>""", unsafe_allow_html=True)
             elif lbl == "Change":
-                cc = "#10b981" if val<0 else "#ef4444"
+                cc = "#22C55E" if val<0 else "#F05252"
                 col.markdown(f"""<div class='kpi-tile'>
                     <div class='kpi-label'>{lbl}</div>
                     <div class='kpi-value' style='color:{cc}'>{fmts.format(val)}</div>
@@ -1661,10 +1662,10 @@ if _view == "breadth":
                         Regime Guide
                     </div>
                     <div style='font-size:.8rem;color:#9ca3af;line-height:1.9'>
-                        <span style='color:#10b981'>●</span> &lt;15 &nbsp; Complacency / Low vol<br>
-                        <span style='color:#3b82f6'>●</span> 15–20 Normal range<br>
+                        <span style='color:#22C55E'>●</span> &lt;15 &nbsp; Complacency / Low vol<br>
+                        <span style='color:#60A5FA'>●</span> 15–20 Normal range<br>
                         <span style='color:#f59e0b'>●</span> 20–30 Elevated / Caution<br>
-                        <span style='color:#ef4444'>●</span> &gt;30 &nbsp; Fear / Hedge demand<br>
+                        <span style='color:#F05252'>●</span> &gt;30 &nbsp; Fear / Hedge demand<br>
                         <span style='color:#dc2626'>●</span> &gt;40 &nbsp; Panic / Reversal zone
                     </div>
                 </div>""", unsafe_allow_html=True)
@@ -1682,24 +1683,24 @@ if _view == "breadth":
 
     if _cot:
         _asof = next(iter(_cot.values()))["AsOf"]
-        st.markdown(f"""<div style='font-size:.76rem;color:#a2b6df;margin-bottom:8px'>
-            <b style='color:#5DC7D6'>Leveraged Funds</b> (hedge funds / CTAs / managed futures) on financials •
-            <b style='color:#5DC7D6'>Managed Money</b> on commodities • Regulator-collected, published weekly •
-            Positions as of <b style='color:#fffffe'>{_asof}</b></div>""", unsafe_allow_html=True)
+        st.markdown(f"""<div style='font-size:.76rem;color:#8E97A8;margin-bottom:8px'>
+            <b style='color:#7DD3FC'>Leveraged Funds</b> (hedge funds / CTAs / managed futures) on financials •
+            <b style='color:#7DD3FC'>Managed Money</b> on commodities • Regulator-collected, published weekly •
+            Positions as of <b style='color:#F4F6FA'>{_asof}</b></div>""", unsafe_allow_html=True)
 
         _mkts = list(_cot.values())
         _per_row = 4
         for _s0 in range(0, len(_mkts), _per_row):
             _ccols = st.columns(_per_row)
             for _cc, _m in zip(_ccols, _mkts[_s0:_s0 + _per_row]):
-                _net_c = "#10b981" if _m["Net"] >= 0 else "#ef4444"
-                _chg_c = "#10b981" if _m["Change_1w"] >= 0 else "#ef4444"
+                _net_c = "#22C55E" if _m["Net"] >= 0 else "#F05252"
+                _chg_c = "#22C55E" if _m["Change_1w"] >= 0 else "#F05252"
                 _cc.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_m["Color"]};padding:12px 10px 9px'>
                     <div class='kpi-label' style='font-size:.6rem'>{_m["Market"]}</div>
                     <div class='kpi-value' style='font-size:1.15rem;color:{_net_c}'>{_m["Net"]:+,}</div>
-                    <div style='font-size:.66rem;color:#a2b6df'>net contracts ({_m["Net_pct_OI"]:+.1f}% OI)</div>
+                    <div style='font-size:.66rem;color:#8E97A8'>net contracts ({_m["Net_pct_OI"]:+.1f}% OI)</div>
                     <div style='font-size:.66rem;color:{_chg_c};font-weight:700'>Δ1w {_m["Change_1w"]:+,}</div>
-                    <div style='background:#1E2832;border-radius:99px;height:4px;margin:6px 8px 4px'>
+                    <div style='background:#232833;border-radius:99px;height:4px;margin:6px 8px 4px'>
                         <div style='background:{_m["Color"]};height:4px;border-radius:99px;width:{_m["Pctile_3y"]:.0f}%'></div>
                     </div>
                     <div style='font-size:.58rem;color:{_m["Color"]};font-weight:800'>{_m["Regime"]} · {_m["Pctile_3y"]:.0f}th pct 3Y</div>
@@ -1726,7 +1727,7 @@ if _view == "breadth":
         cta_cols = st.columns(len(cta_data))
         for col, (label, d) in zip(cta_cols, cta_data.items()):
             exp = d["exposure"]; reg = d["regime"]
-            cc  = "#10b981" if exp>20 else "#ef4444" if exp<-20 else "#f59e0b"
+            cc  = "#22C55E" if exp>20 else "#F05252" if exp<-20 else "#f59e0b"
             s20 = d.get("signal_20d", 0); s63 = d.get("signal_63d", 0)
             col.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {cc}'>
                 <div class='kpi-label' style='font-size:.62rem'>{label}</div>
@@ -1822,10 +1823,10 @@ if _view == "review":
             st.error(f"Could not load {review_ticker}: {redact_secrets(fund['error'])}")
         else:
             rec = str(fund.get("recommendation","N/A")).upper()
-            rec_color = "#10b981" if "buy" in rec.lower() else "#ef4444" if "sell" in rec.lower() else "#f59e0b"
+            rec_color = "#22C55E" if "buy" in rec.lower() else "#F05252" if "sell" in rec.lower() else "#f59e0b"
             st.markdown(f"""<div style='margin:8px 0 14px'>
                 <span style='font-size:1.25rem;font-weight:800;color:#f1f5f9'>{fund.get("name",review_ticker)}</span>
-                <span style='background:#1e2533;color:#9ca3af;font-size:.72rem;font-weight:700;
+                <span style='background:#232833;color:#9ca3af;font-size:.72rem;font-weight:700;
                              padding:3px 10px;border-radius:99px;margin-left:10px'>{review_ticker}</span>
                 &nbsp;
                 <span style='background:{rec_color}22;color:{rec_color};font-size:.72rem;font-weight:700;
@@ -1879,7 +1880,7 @@ if _view == "review":
                     ("Current Ratio", f"{fund.get('current_ratio') or '—'}"),
                 ]:
                     st.markdown(f"""<div style='display:flex;justify-content:space-between;align-items:center;
-                                            padding:7px 0;border-bottom:1px solid #1e2533;font-size:.82rem'>
+                                            padding:7px 0;border-bottom:1px solid #232833;font-size:.82rem'>
                         <span style='color:#6b7280'>{lbl}</span>
                         <span style='color:#f1f5f9;font-weight:600'>{val}</span>
                     </div>""", unsafe_allow_html=True)
@@ -1896,7 +1897,7 @@ if _view == "review":
                         try:
                             ai_text = analyze_ticker(review_ticker, fund, price_df)
                             st.markdown(f"""<div class='ai-message'>
-                                <div style='font-size:.68rem;color:#3b82f6;font-weight:700;text-transform:uppercase;margin-bottom:8px'>
+                                <div style='font-size:.68rem;color:#60A5FA;font-weight:700;text-transform:uppercase;margin-bottom:8px'>
                                     🤖 AI Analysis — {review_ticker}
                                 </div>
                                 {ai_text}
@@ -1912,8 +1913,8 @@ if _view in ("raven", "killzone"):
 
     # ── Protocol header ───────────────────────────────────────────────────────
     st.markdown("""
-    <div style='background:linear-gradient(135deg,#0a0f1a,#0d1117);border:1px solid #1e2533;
-                border-left:3px solid #ef4444;border-radius:14px;padding:18px 24px;margin-bottom:4px'>
+    <div style='background:linear-gradient(135deg,#0a0f1a,#0B0D12);border:1px solid #232833;
+                border-left:3px solid #F05252;border-radius:14px;padding:18px 24px;margin-bottom:4px'>
         <div style='display:flex;align-items:center;gap:14px'>
             <span style='font-size:2rem'>🦅</span>
             <div>
@@ -1930,10 +1931,10 @@ if _view in ("raven", "killzone"):
                     Investment Tiers
                 </div>
                 <div style='display:flex;gap:6px;margin-top:4px'>
-                    <span style='background:#10b98122;color:#10b981;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T1 MONOPOLY</span>
-                    <span style='background:#3b82f622;color:#3b82f6;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T2 CAPEX</span>
+                    <span style='background:#22C55E22;color:#22C55E;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T1 MONOPOLY</span>
+                    <span style='background:#60A5FA22;color:#60A5FA;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T2 CAPEX</span>
                     <span style='background:#f59e0b22;color:#f59e0b;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T3 MOMENTUM</span>
-                    <span style='background:#ef444422;color:#ef4444;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T4 AVOID</span>
+                    <span style='background:#F0525222;color:#F05252;font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:99px'>T4 AVOID</span>
                 </div>
             </div>
         </div>
@@ -1962,17 +1963,17 @@ if _view in ("raven", "killzone"):
         # ── DATA CORRECTION LOG / integrity banner ───────────────────────────
         if em_log:
             _log_rows = "".join(
-                f"<div style='font-size:.76rem;color:#a2b6df;padding:3px 0'>"
-                f"<span style='color:#ef4444;font-weight:800'>[{_e['check']}]</span> "
-                f"<b style='color:#fffffe'>{_e['ticker']}</b> — {_e['detail']}</div>"
+                f"<div style='font-size:.76rem;color:#8E97A8;padding:3px 0'>"
+                f"<span style='color:#F05252;font-weight:800'>[{_e['check']}]</span> "
+                f"<b style='color:#F4F6FA'>{_e['ticker']}</b> — {_e['detail']}</div>"
                 for _e in em_log)
-            st.markdown(f"""<div class='card' style='border-left:4px solid #ef4444;padding:14px 20px'>
-                <div style='font-size:.9rem;font-weight:800;color:#ef4444;margin-bottom:8px'>
+            st.markdown(f"""<div class='card' style='border-left:4px solid #F05252;padding:14px 20px'>
+                <div style='font-size:.9rem;font-weight:800;color:#F05252;margin-bottom:8px'>
                     ⚠ DATA CORRECTION LOG — {len(em_log)} discrepanc{'y' if len(em_log)==1 else 'ies'} overridden
                 </div>{_log_rows}</div>""", unsafe_allow_html=True)
         else:
-            st.markdown("""<div class='card-sm' style='border-left:3px solid #10b981;
-                        font-size:.82rem;color:#10b981;font-weight:800'>
+            st.markdown("""<div class='card-sm' style='border-left:3px solid #22C55E;
+                        font-size:.82rem;color:#22C55E;font-weight:800'>
                 [Data Integrity Verified] — all distances, logic gates and execution targets
                 independently recomputed and confirmed. No discrepancies.
             </div>""", unsafe_allow_html=True)
@@ -1981,44 +1982,44 @@ if _view in ("raven", "killzone"):
         if em_df.empty:
             st.error("Entry Matrix returned no data.")
         else:
-            _zc = {"Elevated": "#475467", "Kill Zone": "#10b981", "Deep Value": "#0CABC2",
-                   "DATA ANOMALY": "#ef4444"}
+            _zc = {"Elevated": "#5B6475", "Kill Zone": "#22C55E", "Deep Value": "#38BDF8",
+                   "DATA ANOMALY": "#F05252"}
             _n_elev = int((em_df["Zone Status"] == "Elevated").sum())
             _n_kill = int((em_df["Zone Status"] == "Kill Zone").sum())
             _n_deep = int((em_df["Zone Status"] == "Deep Value").sum())
             _mc = st.columns(3)
             for _c, (_lbl, _n, _clr, _sub) in zip(_mc, [
-                ("Elevated", _n_elev, "#475467", "Hold / no order"),
-                ("Kill Zone", _n_kill, "#10b981", "GTC limit @ 50SMA"),
-                ("Deep Value", _n_deep, "#0CABC2", "T1→100SMA · T2/T3→200SMA"),
+                ("Elevated", _n_elev, "#5B6475", "Hold / no order"),
+                ("Kill Zone", _n_kill, "#22C55E", "GTC limit @ 50SMA"),
+                ("Deep Value", _n_deep, "#38BDF8", "T1→100SMA · T2/T3→200SMA"),
             ]):
                 _c.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_clr}'>
                     <div class='kpi-label'>{_lbl}</div>
                     <div class='kpi-value' style='color:{_clr}'>{_n}</div>
-                    <div style='font-size:.64rem;color:#a2b6df;font-weight:600'>{_sub}</div>
+                    <div style='font-size:.64rem;color:#8E97A8;font-weight:600'>{_sub}</div>
                 </div>""", unsafe_allow_html=True)
             st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
             _em_rows = []
             for _, _r in em_df.iterrows():
                 _z = _r["Zone Status"]
-                _clr = _zc.get(_z, "#ef4444")
+                _clr = _zc.get(_z, "#F05252")
                 _d = _r["Dist. 50SMA (%)"]
-                _dc = "#f59e0b" if _d >= 0 else "#10b981"
-                _em_rows.append(f"""<tr style='border-bottom:1px solid #1E2832'>
-                    <td style='padding:7px 10px;font-weight:800;color:#fffffe'>{_r["Ticker"]}</td>
-                    <td style='padding:7px 10px;color:#a2b6df;font-weight:700'>T{_r["Tier"]}</td>
-                    <td style='padding:7px 10px;color:#fffffe;font-weight:700'>${_r["Current Price"]:,.2f}</td>
+                _dc = "#f59e0b" if _d >= 0 else "#22C55E"
+                _em_rows.append(f"""<tr style='border-bottom:1px solid #232833'>
+                    <td style='padding:7px 10px;font-weight:800;color:#F4F6FA'>{_r["Ticker"]}</td>
+                    <td style='padding:7px 10px;color:#8E97A8;font-weight:700'>T{_r["Tier"]}</td>
+                    <td style='padding:7px 10px;color:#F4F6FA;font-weight:700'>${_r["Current Price"]:,.2f}</td>
                     <td style='padding:7px 10px;color:{_dc};font-weight:700'>{_d:+.2f}%</td>
                     <td style='padding:7px 10px'><span style='background:{_clr}18;color:{_clr};
                         font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px'>{_z.upper()}</span></td>
-                    <td style='padding:7px 10px;color:#5DC7D6;font-weight:800'>{_r["Execution Target"]}</td>
+                    <td style='padding:7px 10px;color:#7DD3FC;font-weight:800'>{_r["Execution Target"]}</td>
                 </tr>""")
 
-            st.markdown(f"""<div style='border-radius:12px;overflow-x:auto;border:1px solid #1E2832'>
-            <table style='width:100%;border-collapse:collapse;background:#101828;min-width:760px'>
-                <thead><tr style='background:#0d141c;border-bottom:1px solid #1E2832'>
-                    {''.join(f"<th style='padding:8px 10px;color:#a2b6df;font-size:.68rem;font-weight:800;text-transform:uppercase;text-align:left;letter-spacing:.05em'>{h}</th>"
+            st.markdown(f"""<div style='border-radius:12px;overflow-x:auto;border:1px solid #232833'>
+            <table style='width:100%;border-collapse:collapse;background:#12151C;min-width:760px'>
+                <thead><tr style='background:#0B0D12;border-bottom:1px solid #232833'>
+                    {''.join(f"<th style='padding:8px 10px;color:#8E97A8;font-size:.68rem;font-weight:800;text-transform:uppercase;text-align:left;letter-spacing:.05em'>{h}</th>"
                              for h in ["Ticker","Tier","Current Price","Dist. 50SMA (%)","Zone Status","Execution Target"])}
                 </tr></thead>
                 <tbody>{''.join(_em_rows)}</tbody>
@@ -2053,32 +2054,32 @@ if _view in ("raven", "killzone"):
                 for _h in ["RS_1W", "RS_1M", "RS_3M", "RS_6M", "RS_1Y"]:
                     _v = _r[_h]
                     if isinstance(_v, (int, float)) and not pd.isna(_v):
-                        _fc = "#10b981" if _v > 0 else "#ef4444"
+                        _fc = "#22C55E" if _v > 0 else "#F05252"
                         _flow_cells += f"<td style='padding:7px 8px;color:{_fc};font-weight:700;font-size:.78rem'>{_v:+.1f}</td>"
                     else:
-                        _flow_cells += "<td style='padding:7px 8px;color:#475467'>—</td>"
-                _st_c = "#10b981" if "ACCUMULATION" in _r["Slope_State"] else "#ef4444" if "DISTRIBUTION" in _r["Slope_State"] or "NEGATIVE" in _r["Slope_State"] else "#f59e0b"
+                        _flow_cells += "<td style='padding:7px 8px;color:#5B6475'>—</td>"
+                _st_c = "#22C55E" if "ACCUMULATION" in _r["Slope_State"] else "#F05252" if "DISTRIBUTION" in _r["Slope_State"] or "NEGATIVE" in _r["Slope_State"] else "#f59e0b"
                 _q_struct = ("✓ RS&gt;QMA" if _r["Above_QMA"] else "✗ RS&lt;QMA") + " · " + ("✓ QMA&gt;YMA" if _r["QMA_gt_YMA"] else "✗ QMA&lt;YMA")
                 _ov = _r["Overlay"]
-                _ov_c = "#10b981" if _ov > 0 else "#ef4444" if _ov < 0 else "#475467"
-                _rows.append(f"""<tr style='border-bottom:1px solid #1E2832'>
+                _ov_c = "#22C55E" if _ov > 0 else "#F05252" if _ov < 0 else "#5B6475"
+                _rows.append(f"""<tr style='border-bottom:1px solid #232833'>
                     <td style='padding:7px 8px;font-weight:800;color:{_r["TierColor"]};font-size:1.02rem'>{_r["Final_Score"]:.1f}</td>
-                    <td style='padding:7px 8px;font-weight:700;color:#fffffe'>{_r["Sector"]}
-                        <span style='color:#475467;font-size:.72rem'>({_r["ETF"]})</span><br>
-                        <span style='font-size:.66rem;color:#a2b6df'>{_q_struct}</span></td>
+                    <td style='padding:7px 8px;font-weight:700;color:#F4F6FA'>{_r["Sector"]}
+                        <span style='color:#5B6475;font-size:.72rem'>({_r["ETF"]})</span><br>
+                        <span style='font-size:.66rem;color:#8E97A8'>{_q_struct}</span></td>
                     <td style='padding:7px 8px'><span style='background:{_r["TierColor"]}18;color:{_r["TierColor"]};
                         font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:99px'>{_r["Tier"]}</span></td>
                     {_flow_cells}
                     <td style='padding:7px 8px;color:{_st_c};font-size:.72rem;font-weight:700'>{_r["Slope_State"].split(" — ")[0]}</td>
                     <td style='padding:7px 8px;color:{_ov_c};font-weight:800'>{_ov:+.0f}</td>
-                    <td style='padding:7px 8px;color:#fffffe;font-weight:700;font-size:.78rem'>${_r["Ambush_50SMA"]:,.2f}<br>
-                        <span style='font-size:.68rem;color:{"#10b981" if _r["Dist_Ambush%"]<=0 else "#f59e0b"}'>{_r["Dist_Ambush%"]:+.1f}% away</span></td>
+                    <td style='padding:7px 8px;color:#F4F6FA;font-weight:700;font-size:.78rem'>${_r["Ambush_50SMA"]:,.2f}<br>
+                        <span style='font-size:.68rem;color:{"#22C55E" if _r["Dist_Ambush%"]<=0 else "#f59e0b"}'>{_r["Dist_Ambush%"]:+.1f}% away</span></td>
                 </tr>""")
 
-            st.markdown(f"""<div style='border-radius:12px;overflow-x:auto;border:1px solid #1E2832'>
-            <table style='width:100%;border-collapse:collapse;background:#101828;min-width:1000px'>
-                <thead><tr style='background:#0d141c;border-bottom:1px solid #1E2832'>
-                    {''.join(f"<th style='padding:8px;color:#a2b6df;font-size:.66rem;font-weight:800;text-transform:uppercase;text-align:left;letter-spacing:.05em'>{h}</th>"
+            st.markdown(f"""<div style='border-radius:12px;overflow-x:auto;border:1px solid #232833'>
+            <table style='width:100%;border-collapse:collapse;background:#12151C;min-width:1000px'>
+                <thead><tr style='background:#0B0D12;border-bottom:1px solid #232833'>
+                    {''.join(f"<th style='padding:8px;color:#8E97A8;font-size:.66rem;font-weight:800;text-transform:uppercase;text-align:left;letter-spacing:.05em'>{h}</th>"
                              for h in ["Score","Sector · RS Structure","Conviction Tier","RS 1W","RS 1M","RS 3M","RS 6M","RS 1Y","Slope","Macro","Ambush 50SMA"])}
                 </tr></thead>
                 <tbody>{''.join(_rows)}</tbody>
@@ -2101,10 +2102,10 @@ if _view in ("raven", "killzone"):
                 section("Slopes & Flow Analysis")
                 _accum = rot_df[rot_df["Slope_State"].str.contains("ACCUMULATION")]["Sector"].tolist()
                 _dist  = rot_df[rot_df["Slope_State"].str.contains("DISTRIBUTION|NEGATIVE")]["Sector"].tolist()
-                st.markdown(f"""<div class='card-sm' style='font-size:.84rem;color:#a2b6df;line-height:1.9'>
-                    <span style='color:#10b981;font-weight:700'>▲ Capital inflows (RS accelerating):</span><br>
+                st.markdown(f"""<div class='card-sm' style='font-size:.84rem;color:#8E97A8;line-height:1.9'>
+                    <span style='color:#22C55E;font-weight:700'>▲ Capital inflows (RS accelerating):</span><br>
                     {", ".join(_accum) if _accum else "None"}<br><br>
-                    <span style='color:#ef4444;font-weight:700'>▼ Capital outflows (RS deteriorating):</span><br>
+                    <span style='color:#F05252;font-weight:700'>▼ Capital outflows (RS deteriorating):</span><br>
                     {", ".join(_dist) if _dist else "None"}
                 </div>""", unsafe_allow_html=True)
             with _ma:
@@ -2113,9 +2114,9 @@ if _view in ("raven", "killzone"):
                 for _, _r in rot_df.iterrows():
                     if _r["Overlay"] != 0:
                         _al = "ALIGNED" if (_r["Overlay"] > 0) == (_r["Quant_Score"] >= 5) else "DIVERGENT"
-                        _al_c = "#10b981" if _al == "ALIGNED" else "#f59e0b"
+                        _al_c = "#22C55E" if _al == "ALIGNED" else "#f59e0b"
                         _notes.append(f"<span style='color:{_al_c};font-weight:700'>{_r['ETF']} {_al}</span> — {_r['Overlay_Note']} (quant {_r['Quant_Score']}/10)")
-                st.markdown(f"""<div class='card-sm' style='font-size:.78rem;color:#a2b6df;line-height:2'>
+                st.markdown(f"""<div class='card-sm' style='font-size:.78rem;color:#8E97A8;line-height:2'>
                     {"<br>".join(_notes)}
                 </div>""", unsafe_allow_html=True)
 
@@ -2130,7 +2131,7 @@ if _view in ("raven", "killzone"):
                     _c.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_r["TierColor"]}'>
                         <div class='kpi-label'>{_r["Sector"]} ({_r["ETF"]})</div>
                         <div class='kpi-value' style='font-size:1.2rem;color:{_r["TierColor"]}'>${_r["Ambush_50SMA"]:,.2f}</div>
-                        <div style='font-size:.64rem;color:#a2b6df;font-weight:600'>BUY LIMIT @ 50SMA · now {_r["Dist_Ambush%"]:+.1f}%</div>
+                        <div style='font-size:.64rem;color:#8E97A8;font-weight:600'>BUY LIMIT @ 50SMA · now {_r["Dist_Ambush%"]:+.1f}%</div>
                     </div>""", unsafe_allow_html=True)
             st.caption("Engine: RS ratio vs SPY → QMA(63)/YMA(252) structure → 21-bar slope regime → RS Flow matrix "
                        "(1W/1M/3M/6M/1Y calendar windows) → K-Economy penalty / Economy-of-Shortage premium. "
@@ -2155,8 +2156,8 @@ if _view in ("raven", "killzone"):
             _n_safe  = int(raven_df["RAVEN"].str.contains("SAFE").sum())
             _sm = st.columns(4)
             for _c, (_lbl, _n, _clr) in zip(_sm, [
-                ("🚨 Risk Events", _n_risk, "#ef4444"), ("🎯 Entry Signals", _n_entry, "#10b981"),
-                ("⚠️ Tactical Warnings", _n_warn, "#f59e0b"), ("🟢 Safe / Stable", _n_safe, "#5DC7D6"),
+                ("🚨 Risk Events", _n_risk, "#F05252"), ("🎯 Entry Signals", _n_entry, "#22C55E"),
+                ("⚠️ Tactical Warnings", _n_warn, "#f59e0b"), ("🟢 Safe / Stable", _n_safe, "#7DD3FC"),
             ]):
                 _c.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {_clr}'>
                     <div class='kpi-label'>{_lbl}</div>
@@ -2165,10 +2166,10 @@ if _view in ("raven", "killzone"):
             st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
             _tier_meta = {
-                1: ("TIER 1 — ULTIMATE CONVICTION", "Monopolies, Absolute Scarcity & Pricing Power", "#10b981"),
-                2: ("TIER 2 — HIGH CONVICTION", "Test, Measurement, Optics & Infrastructure Layer", "#5DC7D6"),
+                1: ("TIER 1 — ULTIMATE CONVICTION", "Monopolies, Absolute Scarcity & Pricing Power", "#22C55E"),
+                2: ("TIER 2 — HIGH CONVICTION", "Test, Measurement, Optics & Infrastructure Layer", "#7DD3FC"),
                 3: ("TIER 3 — MEDIUM CONVICTION", "Policy Beta, Integration & Defensive Hedges", "#f59e0b"),
-                4: ("TIER 4 — DANGER ZONE", "Spenders, Leveraged Cloud & OEMs Without Pricing Power — Avoid / Short Legs Only", "#ef4444"),
+                4: ("TIER 4 — DANGER ZONE", "Spenders, Leveraged Cloud & OEMs Without Pricing Power — Avoid / Short Legs Only", "#F05252"),
             }
             for _tier in [1, 2, 3, 4]:
                 _sub = raven_df[raven_df["Tier"] == _tier]
@@ -2178,34 +2179,34 @@ if _view in ("raven", "killzone"):
                 st.markdown(f"""<div style='margin:14px 0 8px'>
                     <span style='background:{_tc}22;color:{_tc};font-size:.78rem;font-weight:800;
                                  padding:4px 14px;border-radius:99px;letter-spacing:.06em'>{_tl}</span>
-                    <span style='font-size:.72rem;color:#475467;margin-left:10px'>{_td}</span>
+                    <span style='font-size:.72rem;color:#5B6475;margin-left:10px'>{_td}</span>
                 </div>""", unsafe_allow_html=True)
 
                 _rows = []
                 for _, _r in _sub.iterrows():
                     _dist = _r["Dist_Entry%"]
                     _dist_s = f"{_dist:+.1f}%" if isinstance(_dist, (int, float)) and not pd.isna(_dist) else "—"
-                    _dist_c = "#10b981" if isinstance(_dist, (int, float)) and not pd.isna(_dist) and _dist <= 0 else "#f59e0b"
+                    _dist_c = "#22C55E" if isinstance(_dist, (int, float)) and not pd.isna(_dist) and _dist <= 0 else "#f59e0b"
                     _entry_s = f"${_r['Entry_Price']:,.2f}" if isinstance(_r["Entry_Price"], (int, float)) and not pd.isna(_r["Entry_Price"]) else "—"
                     _r1d = _r["Ret_1d%"]
-                    _r1d_c = "#10b981" if isinstance(_r1d, (int, float)) and _r1d >= 0 else "#ef4444"
-                    _rows.append(f"""<tr style='border-bottom:1px solid #1E2832'>
-                        <td style='padding:8px 10px;font-weight:800;color:#fffffe'>{_r["Ticker"]}</td>
-                        <td style='padding:8px 10px;color:#d5d4d0'>{_r["Company"]}</td>
-                        <td style='padding:8px 10px;color:#a2b6df;font-size:.78rem'>{_r["Sector"]}</td>
-                        <td style='padding:8px 10px;color:#a2b6df;font-size:.78rem'>{_r["Entry_Rule"]}<br>
-                            <span style='color:#fffffe;font-weight:700'>{_entry_s}</span></td>
-                        <td style='padding:8px 10px;color:#fffffe;font-weight:700'>${_r["Price"]:,.2f}<br>
+                    _r1d_c = "#22C55E" if isinstance(_r1d, (int, float)) and _r1d >= 0 else "#F05252"
+                    _rows.append(f"""<tr style='border-bottom:1px solid #232833'>
+                        <td style='padding:8px 10px;font-weight:800;color:#F4F6FA'>{_r["Ticker"]}</td>
+                        <td style='padding:8px 10px;color:#CBD1DB'>{_r["Company"]}</td>
+                        <td style='padding:8px 10px;color:#8E97A8;font-size:.78rem'>{_r["Sector"]}</td>
+                        <td style='padding:8px 10px;color:#8E97A8;font-size:.78rem'>{_r["Entry_Rule"]}<br>
+                            <span style='color:#F4F6FA;font-weight:700'>{_entry_s}</span></td>
+                        <td style='padding:8px 10px;color:#F4F6FA;font-weight:700'>${_r["Price"]:,.2f}<br>
                             <span style='font-size:.72rem;color:{_r1d_c}'>{_r1d:+.2f}% 1d</span></td>
                         <td style='padding:8px 10px;color:{_dist_c};font-weight:700'>{_dist_s}</td>
                         <td style='padding:8px 10px'><span style='background:{_r["RavenColor"]}18;color:{_r["RavenColor"]};
                             font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px'>{_r["RAVEN"]}</span></td>
                     </tr>""")
 
-                st.markdown(f"""<div style='border-radius:12px;overflow-x:auto;border:1px solid #1E2832'>
-                <table style='width:100%;border-collapse:collapse;background:#101828;min-width:900px'>
-                    <thead><tr style='background:#0d141c;border-bottom:1px solid #1E2832'>
-                        {''.join(f"<th style='padding:8px 10px;color:#a2b6df;font-size:.68rem;font-weight:800;text-transform:uppercase;text-align:left;letter-spacing:.05em'>{h}</th>"
+                st.markdown(f"""<div style='border-radius:12px;overflow-x:auto;border:1px solid #232833'>
+                <table style='width:100%;border-collapse:collapse;background:#12151C;min-width:900px'>
+                    <thead><tr style='background:#0B0D12;border-bottom:1px solid #232833'>
+                        {''.join(f"<th style='padding:8px 10px;color:#8E97A8;font-size:.68rem;font-weight:800;text-transform:uppercase;text-align:left;letter-spacing:.05em'>{h}</th>"
                                  for h in ["Ticker","Company","Hardware Sector","Optimal Entry","Price","Dist to Entry","BLACK RAVEN"])}
                     </tr></thead>
                     <tbody>{''.join(_rows)}</tbody>
@@ -2227,8 +2228,8 @@ if _view in ("raven", "killzone"):
                 _rv_row = raven_df[raven_df["Ticker"] == _rv_pick].iloc[0]
                 _rv_alert_c = _rv_row["RavenColor"]
                 st.markdown(f"""<div class='card' style='border-left:4px solid {_rv_alert_c};padding:12px 20px'>
-                    <span style='font-size:1.05rem;font-weight:800;color:#fffffe'>{_rv_pick}</span>
-                    <span style='color:#a2b6df;font-size:.8rem;margin-left:8px'>{_rv_row["Company"]} · {_rv_row["Sector"]}</span>
+                    <span style='font-size:1.05rem;font-weight:800;color:#F4F6FA'>{_rv_pick}</span>
+                    <span style='color:#8E97A8;font-size:.8rem;margin-left:8px'>{_rv_row["Company"]} · {_rv_row["Sector"]}</span>
                     <span style='background:{_rv_alert_c}18;color:{_rv_alert_c};font-size:.7rem;font-weight:800;
                           padding:3px 10px;border-radius:99px;margin-left:10px'>{_rv_row["RAVEN"]}</span>
                 </div>""", unsafe_allow_html=True)
@@ -2273,16 +2274,16 @@ if _view in ("raven", "killzone"):
             arrow = "▲" if chgp > 0 else "▼" if chgp < 0 else "—"
             # For yields/dollar/oil: rise = bearish (red), fall = bullish (green)
             if key in bearish_rise:
-                tile_c = "#ef4444" if chgp > 0.05 else "#10b981" if chgp < -0.05 else "#6b7280"
+                tile_c = "#F05252" if chgp > 0.05 else "#22C55E" if chgp < -0.05 else "#6b7280"
                 eq_label = "BEARISH ↑" if chgp > 0.1 else "BULLISH ↓" if chgp < -0.1 else "NEUTRAL"
             else:
-                tile_c = "#10b981" if chgp > 0.05 else "#ef4444" if chgp < -0.05 else "#6b7280"
+                tile_c = "#22C55E" if chgp > 0.05 else "#F05252" if chgp < -0.05 else "#6b7280"
                 eq_label = "BULLISH ↑" if chgp > 0.1 else "BEARISH ↓" if chgp < -0.1 else "NEUTRAL"
 
             # Special: VIX read
             if key == "VIX" or d["ticker"] == "^VIX":
                 eq_label = "FEAR" if val > 20 else "CALM" if val > 15 else "COMPLACENT"
-                tile_c = "#ef4444" if val > 25 else "#f59e0b" if val > 18 else "#10b981"
+                tile_c = "#F05252" if val > 25 else "#f59e0b" if val > 18 else "#22C55E"
 
             col.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {tile_c}'>
                 <div class='kpi-label'>{key}</div>
@@ -2309,12 +2310,12 @@ if _view in ("raven", "killzone"):
                     BULLISH SIGNALS FOR TIER 1/2
                 </div>
                 <div style='font-size:.82rem;color:#9ca3af;line-height:2'>
-                    <span style='color:#10b981'>✓</span> 10Y Yield falling (rate cut regime)<br>
-                    <span style='color:#10b981'>✓</span> VIX &gt; 30 (retail panic = institutional buy)<br>
-                    <span style='color:#10b981'>✓</span> HYG stable or rising (credit OK)<br>
-                    <span style='color:#10b981'>✓</span> DXY weakening (EM capex flows)<br>
-                    <span style='color:#10b981'>✓</span> Hyperscaler CapEx guidance raised<br>
-                    <span style='color:#10b981'>✓</span> Book-to-Bill &gt; 1.0 for T1/T2 names
+                    <span style='color:#22C55E'>✓</span> 10Y Yield falling (rate cut regime)<br>
+                    <span style='color:#22C55E'>✓</span> VIX &gt; 30 (retail panic = institutional buy)<br>
+                    <span style='color:#22C55E'>✓</span> HYG stable or rising (credit OK)<br>
+                    <span style='color:#22C55E'>✓</span> DXY weakening (EM capex flows)<br>
+                    <span style='color:#22C55E'>✓</span> Hyperscaler CapEx guidance raised<br>
+                    <span style='color:#22C55E'>✓</span> Book-to-Bill &gt; 1.0 for T1/T2 names
                 </div>
             </div>""", unsafe_allow_html=True)
         with kg_c2:
@@ -2323,17 +2324,17 @@ if _view in ("raven", "killzone"):
                     HEDGE / AVOID SIGNALS
                 </div>
                 <div style='font-size:.82rem;color:#9ca3af;line-height:2'>
-                    <span style='color:#ef4444'>✗</span> 10Y Yield &gt; 4.5% (tightening risk)<br>
-                    <span style='color:#ef4444'>✗</span> VIX &lt; 13 + RSI &gt; 70 (complacency = top)<br>
-                    <span style='color:#ef4444'>✗</span> HYG falling (credit spreads widening)<br>
-                    <span style='color:#ef4444'>✗</span> Oil &gt; $90 (energy shock → hedge XLE)<br>
-                    <span style='color:#ef4444'>✗</span> DXY &gt; 106 (liquidity squeeze)<br>
-                    <span style='color:#ef4444'>✗</span> Core PCE &gt; 4% sticky (no pivot)
+                    <span style='color:#F05252'>✗</span> 10Y Yield &gt; 4.5% (tightening risk)<br>
+                    <span style='color:#F05252'>✗</span> VIX &lt; 13 + RSI &gt; 70 (complacency = top)<br>
+                    <span style='color:#F05252'>✗</span> HYG falling (credit spreads widening)<br>
+                    <span style='color:#F05252'>✗</span> Oil &gt; $90 (energy shock → hedge XLE)<br>
+                    <span style='color:#F05252'>✗</span> DXY &gt; 106 (liquidity squeeze)<br>
+                    <span style='color:#F05252'>✗</span> Core PCE &gt; 4% sticky (no pivot)
                 </div>
             </div>""", unsafe_allow_html=True)
 
         # Protocol reminder
-        st.markdown("""<div style='background:#0d1117;border:1px solid #1e2533;border-radius:10px;
+        st.markdown("""<div style='background:#0B0D12;border:1px solid #232833;border-radius:10px;
             padding:12px 16px;margin-top:4px;font-size:.78rem;color:#4b5563;line-height:1.8'>
             <b style='color:#6b7280'>PROTOCOL RULE:</b>
             The bottom leg of the K-Economy (consumers, retail, cyclicals) is structurally impaired.
@@ -2361,7 +2362,7 @@ if _view in ("raven", "killzone"):
 
             rk1, rk2, rk3, rk4 = st.columns(4)
             with rk1:
-                c = "#10b981" if len(in_kz) > 0 else "#6b7280"
+                c = "#22C55E" if len(in_kz) > 0 else "#6b7280"
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {c}'>
                     <div class='kpi-label'>In Kill Zone</div>
                     <div class='kpi-value' style='color:{c}'>{len(in_kz)}</div>
@@ -2384,7 +2385,7 @@ if _view in ("raven", "killzone"):
                     <div style='font-size:.7rem;color:{c};font-weight:700'>Max priority watch</div>
                 </div>""", unsafe_allow_html=True)
             with rk4:
-                c = "#ef4444" if len(extended) > 5 else "#6b7280"
+                c = "#F05252" if len(extended) > 5 else "#6b7280"
                 st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {c}'>
                     <div class='kpi-label'>Extended / Chase</div>
                     <div class='kpi-value' style='color:{c}'>{len(extended)}</div>
@@ -2400,9 +2401,9 @@ if _view in ("raven", "killzone"):
 
             # ── Tier tables (T1 priority) ─────────────────────────────────────
             for tier_num, tier_label, tier_color, tier_desc in [
-                (1, "TIER 1 — ABSOLUTE MONOPOLIES (MAX CONVICTION)",         "#10b981",
+                (1, "TIER 1 — ABSOLUTE MONOPOLIES (MAX CONVICTION)",         "#22C55E",
                  "TSM · ASML · NVDA · VRT · POWL — 5–8% position size"),
-                (2, "TIER 2 — CAPEX RECEIVERS (HIGH CONVICTION)",            "#3b82f6",
+                (2, "TIER 2 — CAPEX RECEIVERS (HIGH CONVICTION)",            "#60A5FA",
                  "GLW · AMAT · LRCX · CEG · VST · ETN · NVT — 3–5% position size"),
                 (3, "TIER 3 — MOMENTUM / OPTICAL (MEDIUM CONVICTION)",        "#f59e0b",
                  "ONTO · AMD · MRVL · CAMT · LITE — 1–3% position size"),
@@ -2418,19 +2419,19 @@ if _view in ("raven", "killzone"):
                     zc   = r["ZoneColor"]
                     d50  = r["Dist_50SMA%"]
                     rsi  = r.get("RSI14")
-                    rsi_c = "#ef4444" if (rsi or 50) > 70 else "#f59e0b" if (rsi or 50) > 60 else "#10b981"
-                    trend_c = "#10b981" if r["Trend"] == "UPTREND" else "#ef4444"
-                    ret1d_c = "#10b981" if r["Ret_1d%"] >= 0 else "#ef4444"
+                    rsi_c = "#F05252" if (rsi or 50) > 70 else "#f59e0b" if (rsi or 50) > 60 else "#22C55E"
+                    trend_c = "#22C55E" if r["Trend"] == "UPTREND" else "#F05252"
+                    ret1d_c = "#22C55E" if r["Ret_1d%"] >= 0 else "#F05252"
                     dist_bar = min(abs(d50) * 6, 80)
                     bar_c = zc
-                    rows_html.append(f"""<tr style='border-bottom:1px solid #1e2533'>
+                    rows_html.append(f"""<tr style='border-bottom:1px solid #232833'>
                         <td style='padding:8px 10px;font-weight:800;color:{tier_color}'>{r["Ticker"]}</td>
                         <td style='padding:8px 10px;color:#9ca3af;font-size:.78rem'>{r["Description"]}</td>
                         <td style='padding:8px 10px;color:#f1f5f9;font-weight:600'>${r["Price"]:,.2f}</td>
                         <td style='padding:8px 10px;color:#9ca3af'>${r["50SMA"]:,.2f}</td>
                         <td style='padding:8px 12px;min-width:160px'>
                             <div style='display:flex;align-items:center;gap:8px'>
-                                <div style='background:#1e2533;border-radius:4px;height:6px;width:80px;flex-shrink:0'>
+                                <div style='background:#232833;border-radius:4px;height:6px;width:80px;flex-shrink:0'>
                                     <div style='background:{bar_c};height:6px;border-radius:4px;width:{dist_bar:.0f}px'></div>
                                 </div>
                                 <span style='color:{zc};font-weight:700;font-size:.82rem'>{d50:+.2f}%</span>
@@ -2443,14 +2444,14 @@ if _view in ("raven", "killzone"):
                         <td style='padding:8px 10px;color:{rsi_c};font-weight:600'>{rsi if rsi else "—"}</td>
                         <td style='padding:8px 10px;color:{trend_c};font-size:.72rem;font-weight:700'>{r["Trend"]}</td>
                         <td style='padding:8px 10px;color:{ret1d_c};font-weight:600'>{r["Ret_1d%"]:+.2f}%</td>
-                        <td style='padding:8px 10px;color:#10b981;font-weight:700'>${r["Limit_Price"]:,.2f}</td>
-                        <td style='padding:8px 10px;color:#ef4444;font-size:.78rem'>${r["Stop_Loss"]:,.2f}</td>
+                        <td style='padding:8px 10px;color:#22C55E;font-weight:700'>${r["Limit_Price"]:,.2f}</td>
+                        <td style='padding:8px 10px;color:#F05252;font-size:.78rem'>${r["Stop_Loss"]:,.2f}</td>
                     </tr>""")
 
                 st.markdown(f"""
                 <div style='border-radius:12px;overflow:hidden;border:1px solid {tier_color}44;margin-bottom:4px'>
-                <table style='width:100%;border-collapse:collapse;background:#111827'>
-                    <thead><tr style='background:#0d1117;border-bottom:1px solid #1e2533'>
+                <table style='width:100%;border-collapse:collapse;background:#12151C'>
+                    <thead><tr style='background:#0B0D12;border-bottom:1px solid #232833'>
                         <th style='padding:8px 10px;color:{tier_color};font-size:.7rem;font-weight:800;text-align:left'>TICKER</th>
                         <th style='padding:8px 10px;color:#6b7280;font-size:.7rem;font-weight:700;text-align:left'>NAME</th>
                         <th style='padding:8px 10px;color:#6b7280;font-size:.7rem;font-weight:700;text-align:left'>PRICE</th>
@@ -2460,8 +2461,8 @@ if _view in ("raven", "killzone"):
                         <th style='padding:8px 10px;color:#6b7280;font-size:.7rem;font-weight:700;text-align:left'>RSI</th>
                         <th style='padding:8px 10px;color:#6b7280;font-size:.7rem;font-weight:700;text-align:left'>TREND</th>
                         <th style='padding:8px 10px;color:#6b7280;font-size:.7rem;font-weight:700;text-align:left'>1D</th>
-                        <th style='padding:8px 10px;color:#10b981;font-size:.7rem;font-weight:800;text-align:left'>LIMIT $</th>
-                        <th style='padding:8px 10px;color:#ef4444;font-size:.7rem;font-weight:700;text-align:left'>STOP $</th>
+                        <th style='padding:8px 10px;color:#22C55E;font-size:.7rem;font-weight:800;text-align:left'>LIMIT $</th>
+                        <th style='padding:8px 10px;color:#F05252;font-size:.7rem;font-weight:700;text-align:left'>STOP $</th>
                     </tr></thead>
                     <tbody>{''.join(rows_html)}</tbody>
                 </table></div>""", unsafe_allow_html=True)
@@ -2473,23 +2474,23 @@ if _view in ("raven", "killzone"):
                 t4_rows = []
                 for _, r in t4_sub.iterrows():
                     rsi = r.get("RSI14")
-                    t4_rows.append(f"""<tr style='border-bottom:1px solid #1e2533;opacity:0.6'>
-                        <td style='padding:7px 10px;font-weight:700;color:#ef4444'>{r["Ticker"]}</td>
+                    t4_rows.append(f"""<tr style='border-bottom:1px solid #232833;opacity:0.6'>
+                        <td style='padding:7px 10px;font-weight:700;color:#F05252'>{r["Ticker"]}</td>
                         <td style='padding:7px 10px;color:#6b7280;font-size:.78rem'>{r["Thesis"][:60]}…</td>
                         <td style='padding:7px 10px;color:#9ca3af'>${r["Price"]:,.2f}</td>
-                        <td style='padding:7px 10px;color:#ef444488;font-weight:600'>{r["Dist_50SMA%"]:+.2f}%</td>
-                        <td style='padding:7px 10px;color:#ef444488;font-size:.72rem;font-weight:700'>{rsi if rsi else "—"}</td>
+                        <td style='padding:7px 10px;color:#F0525288;font-weight:600'>{r["Dist_50SMA%"]:+.2f}%</td>
+                        <td style='padding:7px 10px;color:#F0525288;font-size:.72rem;font-weight:700'>{rsi if rsi else "—"}</td>
                         <td style='padding:7px 10px'>
-                            <span style='background:#ef444422;color:#ef4444;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px'>
+                            <span style='background:#F0525222;color:#F05252;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:99px'>
                                 AVOID ✗
                             </span>
                         </td>
                     </tr>""")
                 st.markdown(f"""
-                <div style='border-radius:12px;overflow:hidden;border:1px solid #ef444444;margin-bottom:4px'>
-                <table style='width:100%;border-collapse:collapse;background:#0d1117'>
-                    <thead><tr style='border-bottom:1px solid #1e2533'>
-                        <th style='padding:7px 10px;color:#ef4444;font-size:.7rem;font-weight:800;text-align:left'>TICKER</th>
+                <div style='border-radius:12px;overflow:hidden;border:1px solid #F0525244;margin-bottom:4px'>
+                <table style='width:100%;border-collapse:collapse;background:#0B0D12'>
+                    <thead><tr style='border-bottom:1px solid #232833'>
+                        <th style='padding:7px 10px;color:#F05252;font-size:.7rem;font-weight:800;text-align:left'>TICKER</th>
                         <th style='padding:7px 10px;color:#4b5563;font-size:.7rem;font-weight:700;text-align:left'>REASON TO AVOID</th>
                         <th style='padding:7px 10px;color:#4b5563;font-size:.7rem;font-weight:700;text-align:left'>PRICE</th>
                         <th style='padding:7px 10px;color:#4b5563;font-size:.7rem;font-weight:700;text-align:left'>DIST 50SMA</th>
@@ -2544,20 +2545,20 @@ if _view in ("raven", "killzone"):
                 <div style='font-size:.72rem;font-weight:700;color:#6b7280;text-transform:uppercase;
                             letter-spacing:.08em;margin-bottom:8px'>GRADING SYSTEM</div>
                 <div style='font-size:.78rem;color:#9ca3af;line-height:2'>
-                    <span style='color:#ef4444;font-weight:700'>Grade A</span>
+                    <span style='color:#F05252;font-weight:700'>Grade A</span>
                         — Macro regime shifts · T1/T2 CapEx events · Fed decisions<br>
                     <span style='color:#f59e0b;font-weight:700'>Grade B</span>
                         — Chips Act · Tariffs · Sector CapEx data · Supply chain<br>
-                    <span style='color:#8b5cf6;font-weight:700'>Grade C</span>
+                    <span style='color:#A78BFA;font-weight:700'>Grade C</span>
                         — Black Swan · Oil shock · Geopolitical escalation<br>
                     <span style='color:#6b7280;font-weight:700'>Grade D</span>
                         — Noise · AI software PR · No immediate action
                 </div>
-                <div style='margin-top:10px;padding-top:10px;border-top:1px solid #1e2533;
+                <div style='margin-top:10px;padding-top:10px;border-top:1px solid #232833;
                             font-size:.78rem;color:#9ca3af;line-height:2'>
-                    <span style='color:#10b981;font-weight:700'>CAPEX REAL ✓</span>
+                    <span style='color:#22C55E;font-weight:700'>CAPEX REAL ✓</span>
                         — Signed contract / order backlog / Book-to-Bill data<br>
-                    <span style='color:#ef4444;font-weight:700'>AI DREAM ✗</span>
+                    <span style='color:#F05252;font-weight:700'>AI DREAM ✗</span>
                         — Partnership announcements / roadmaps / "exploring" language
                 </div>
             </div>""", unsafe_allow_html=True)
@@ -2568,8 +2569,8 @@ if _view in ("raven", "killzone"):
                 r = st.session_state["br_last_catalyst"]
                 gc = r["color"]
                 investable_html = (
-                    "<span style='color:#10b981;font-weight:700'>INVESTABLE ✓</span>" if r["investable"] else
-                    "<span style='color:#ef4444;font-weight:700'>NOT INVESTABLE ✗</span>" if r["investable"] is False else
+                    "<span style='color:#22C55E;font-weight:700'>INVESTABLE ✓</span>" if r["investable"] else
+                    "<span style='color:#F05252;font-weight:700'>NOT INVESTABLE ✗</span>" if r["investable"] is False else
                     "<span style='color:#6b7280;font-weight:700'>NEUTRAL</span>"
                 )
                 tier_html = " ".join([
@@ -2577,7 +2578,7 @@ if _view in ("raven", "killzone"):
                     for t in r.get("tier_affinity", [])
                 ]) or "<span style='color:#4b5563;font-size:.75rem'>No specific tier mentioned</span>"
 
-                st.markdown(f"""<div style='background:#0d1117;border:1px solid {gc}55;
+                st.markdown(f"""<div style='background:#0B0D12;border:1px solid {gc}55;
                     border-left:3px solid {gc};border-radius:12px;padding:16px 20px'>
                     <div style='display:flex;align-items:center;gap:10px;margin-bottom:12px'>
                         <span style='background:{gc};color:#000;font-weight:900;font-size:.85rem;
@@ -2590,7 +2591,7 @@ if _view in ("raven", "killzone"):
                     <div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px'>
                         <span style='font-size:.78rem;font-weight:700;color:#9ca3af'>Narrative: </span>
                         <span style='font-size:.78rem;font-weight:700;
-                            color:{"#10b981" if "REAL" in r["narrative"] else "#ef4444" if "DREAM" in r["narrative"] else "#6b7280"}'>{r["narrative"]}</span>
+                            color:{"#22C55E" if "REAL" in r["narrative"] else "#F05252" if "DREAM" in r["narrative"] else "#6b7280"}'>{r["narrative"]}</span>
                         &nbsp;•&nbsp;
                         {investable_html}
                     </div>
@@ -2611,8 +2612,8 @@ if _view in ("raven", "killzone"):
                     gc = c["color"]
                     ts = c.get("timestamp","")[:16].replace("T"," ")
                     inv = "✓" if c.get("investable") else "✗" if c.get("investable") is False else "—"
-                    inv_c = "#10b981" if c.get("investable") else "#ef4444" if c.get("investable") is False else "#6b7280"
-                    st.markdown(f"""<div style='background:#111827;border:1px solid #1e2533;
+                    inv_c = "#22C55E" if c.get("investable") else "#F05252" if c.get("investable") is False else "#6b7280"
+                    st.markdown(f"""<div style='background:#12151C;border:1px solid #232833;
                         border-left:3px solid {gc};border-radius:8px;padding:10px 14px;
                         margin-bottom:5px;display:flex;align-items:center;gap:12px'>
                         <span style='background:{gc};color:#000;font-size:.65rem;font-weight:900;
@@ -2624,7 +2625,7 @@ if _view in ("raven", "killzone"):
                             </div>
                             <div style='font-size:.68rem;color:#6b7280;margin-top:2px'>
                                 {c.get("source","manual")} &nbsp;•&nbsp; {ts}
-                                &nbsp;•&nbsp; Narrative: <span style='color:{"#10b981" if "REAL" in c.get("narrative","") else "#ef4444" if "DREAM" in c.get("narrative","") else "#6b7280"}'>{c.get("narrative","—")}</span>
+                                &nbsp;•&nbsp; Narrative: <span style='color:{"#22C55E" if "REAL" in c.get("narrative","") else "#F05252" if "DREAM" in c.get("narrative","") else "#6b7280"}'>{c.get("narrative","—")}</span>
                                 &nbsp;•&nbsp; <span style='color:{inv_c}'>Investable: {inv}</span>
                             </div>
                         </div>
@@ -2675,16 +2676,16 @@ if _view in ("raven", "killzone"):
         # ── Market Regime Banner ─────────────────────────────────────────────
         regime_sig  = hedge["regime_signal"]
         regime_data = {
-            "BUY FLUSH":  ("#10b981", "🟢 BUY FLUSH PROTOCOL",  "VIX > 30 detected — Retail panic = institutional buy opportunity. Activate all GTC kill zone orders on T1/T2."),
-            "HEDGE":      ("#ef4444", "🔴 HEDGE PROTOCOL",       "Overbought / complacency signals active. Open asymmetric put spreads on QQQ before close."),
-            "NEUTRAL":    ("#3b82f6", "🔵 NEUTRAL — MONITOR",    "No extreme signals. Maintain GTC limits on kill zone stocks. Monitor yields and breadth daily."),
+            "BUY FLUSH":  ("#22C55E", "🟢 BUY FLUSH PROTOCOL",  "VIX > 30 detected — Retail panic = institutional buy opportunity. Activate all GTC kill zone orders on T1/T2."),
+            "HEDGE":      ("#F05252", "🔴 HEDGE PROTOCOL",       "Overbought / complacency signals active. Open asymmetric put spreads on QQQ before close."),
+            "NEUTRAL":    ("#60A5FA", "🔵 NEUTRAL — MONITOR",    "No extreme signals. Maintain GTC limits on kill zone stocks. Monitor yields and breadth daily."),
         }
         reg_color, reg_label, reg_desc = regime_data.get(regime_sig, ("#6b7280","—",""))
         # Pre-format to avoid invalid format specifier in f-string
         _vix_fmt  = f"{vix_now:.1f}"   if vix_now   else "—"
         _rsi_fmt  = f"{spy_rsi:.1f}"   if spy_rsi   else "—"
         _oil_fmt  = f"${oil_val:.1f}"  if oil_val   else "—"
-        _rsi_col  = "#ef4444" if (spy_rsi or 0) > 70 else "#10b981"
+        _rsi_col  = "#F05252" if (spy_rsi or 0) > 70 else "#22C55E"
         _oil_col  = "#f59e0b" if (oil_val or 0) > 90 else "#f1f5f9"
         st.markdown(f"""<div style='background:{reg_color}11;border:1px solid {reg_color}44;
             border-left:4px solid {reg_color};border-radius:12px;padding:14px 20px;
@@ -2720,14 +2721,14 @@ if _view in ("raven", "killzone"):
                     st.info("No stocks within 8% of 50SMA. Market appears extended. Maintain GTC orders and wait for flush.")
                 else:
                     for _, r in buy_candidates.iterrows():
-                        tier_c = {1:"#10b981", 2:"#3b82f6", 3:"#f59e0b"}.get(r["Tier"], "#6b7280")
+                        tier_c = {1:"#22C55E", 2:"#60A5FA", 3:"#f59e0b"}.get(r["Tier"], "#6b7280")
                         zc = r["ZoneColor"]
                         is_kz = r["Dist_50SMA%"] <= 0
                         priority = "🔴 EXECUTE NOW" if is_kz and r["Tier"]==1 else \
                                    "🟠 PLACE LIMIT"  if is_kz else \
                                    "🟡 PRE-POSITION"
-                        st.markdown(f"""<div style='background:{"rgba(16,185,129,0.06)" if is_kz else "#111827"};
-                            border:1px solid {"#10b98144" if is_kz else "#1e2533"};
+                        st.markdown(f"""<div style='background:{"rgba(16,185,129,0.06)" if is_kz else "#12151C"};
+                            border:1px solid {"#22C55E44" if is_kz else "#232833"};
                             border-left:3px solid {zc};border-radius:10px;
                             padding:12px 16px;margin-bottom:6px'>
                             <div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:8px'>
@@ -2739,21 +2740,21 @@ if _view in ("raven", "killzone"):
                                 <span style='font-size:.75rem;color:{zc};font-weight:700'>{r["Zone"]}</span>
                             </div>
                             <div style='display:grid;grid-template-columns:repeat(4,1fr);gap:6px'>
-                                <div style='background:#0d1117;border-radius:6px;padding:7px 10px;text-align:center'>
+                                <div style='background:#0B0D12;border-radius:6px;padding:7px 10px;text-align:center'>
                                     <div style='font-size:.6rem;color:#6b7280;font-weight:700;text-transform:uppercase'>Current</div>
                                     <div style='font-size:.9rem;font-weight:700;color:#f1f5f9'>${r["Price"]:,.2f}</div>
                                 </div>
-                                <div style='background:#0d1117;border-radius:6px;padding:7px 10px;text-align:center;border:1px solid #10b98133'>
-                                    <div style='font-size:.6rem;color:#10b981;font-weight:700;text-transform:uppercase'>BUY LIMIT</div>
-                                    <div style='font-size:.9rem;font-weight:800;color:#10b981'>${r["Limit_Price"]:,.2f}</div>
+                                <div style='background:#0B0D12;border-radius:6px;padding:7px 10px;text-align:center;border:1px solid #22C55E33'>
+                                    <div style='font-size:.6rem;color:#22C55E;font-weight:700;text-transform:uppercase'>BUY LIMIT</div>
+                                    <div style='font-size:.9rem;font-weight:800;color:#22C55E'>${r["Limit_Price"]:,.2f}</div>
                                 </div>
-                                <div style='background:#0d1117;border-radius:6px;padding:7px 10px;text-align:center;border:1px solid #ef444433'>
-                                    <div style='font-size:.6rem;color:#ef4444;font-weight:700;text-transform:uppercase'>STOP LOSS</div>
-                                    <div style='font-size:.9rem;font-weight:700;color:#ef4444'>${r["Stop_Loss"]:,.2f}</div>
+                                <div style='background:#0B0D12;border-radius:6px;padding:7px 10px;text-align:center;border:1px solid #F0525233'>
+                                    <div style='font-size:.6rem;color:#F05252;font-weight:700;text-transform:uppercase'>STOP LOSS</div>
+                                    <div style='font-size:.9rem;font-weight:700;color:#F05252'>${r["Stop_Loss"]:,.2f}</div>
                                 </div>
-                                <div style='background:#0d1117;border-radius:6px;padding:7px 10px;text-align:center'>
+                                <div style='background:#0B0D12;border-radius:6px;padding:7px 10px;text-align:center'>
                                     <div style='font-size:.6rem;color:#6b7280;font-weight:700;text-transform:uppercase'>TARGET 1</div>
-                                    <div style='font-size:.9rem;font-weight:700;color:#3b82f6'>${r["Target_1"]:,.2f}</div>
+                                    <div style='font-size:.9rem;font-weight:700;color:#60A5FA'>${r["Target_1"]:,.2f}</div>
                                 </div>
                             </div>
                             <div style='display:flex;gap:12px;margin-top:8px;font-size:.72rem;color:#6b7280'>
@@ -2763,7 +2764,7 @@ if _view in ("raven", "killzone"):
                                 &nbsp;•&nbsp;
                                 <span>Dist: <b style='color:{zc}'>{r["Dist_50SMA%"]:+.2f}%</b> from 50SMA</span>
                                 &nbsp;•&nbsp;
-                                <span>RSI: <b style='color:{"#ef4444" if (r.get("RSI14") or 50)>70 else "#f1f5f9"}'>{r.get("RSI14","—")}</b></span>
+                                <span>RSI: <b style='color:{"#F05252" if (r.get("RSI14") or 50)>70 else "#f1f5f9"}'>{r.get("RSI14","—")}</b></span>
                             </div>
                         </div>""", unsafe_allow_html=True)
 
@@ -2772,7 +2773,7 @@ if _view in ("raven", "killzone"):
 
             for h in hedge["hedges"]:
                 hc = h["color"]
-                st.markdown(f"""<div style='background:#111827;border:1px solid {hc}44;
+                st.markdown(f"""<div style='background:#12151C;border:1px solid {hc}44;
                     border-left:3px solid {hc};border-radius:10px;padding:14px 16px;
                     margin-bottom:8px'>
                     <div style='display:flex;align-items:center;gap:8px;margin-bottom:10px'>
@@ -2795,13 +2796,13 @@ if _view in ("raven", "killzone"):
             section("PROTOCOL RULES  •  Execution Discipline")
             st.markdown("""<div class='card-sm'>
                 <div style='font-size:.78rem;color:#9ca3af;line-height:2.1'>
-                    <span style='color:#ef4444;font-weight:700'>✗ NO CHASING</span>
+                    <span style='color:#F05252;font-weight:700'>✗ NO CHASING</span>
                     — Never market-buy when RSI &gt; 70 or at ATH<br>
-                    <span style='color:#10b981;font-weight:700'>✓ BUY LIMIT GTC</span>
+                    <span style='color:#22C55E;font-weight:700'>✓ BUY LIMIT GTC</span>
                     — All orders sit deep at 50SMA kill zones<br>
-                    <span style='color:#3b82f6;font-weight:700'>◎ LIQUIDITY AMBUSH</span>
+                    <span style='color:#60A5FA;font-weight:700'>◎ LIQUIDITY AMBUSH</span>
                     — Wait for retail panic flush to fill limits<br>
-                    <span style='color:#8b5cf6;font-weight:700'>⚡ ASYMMETRIC HEDGE</span>
+                    <span style='color:#A78BFA;font-weight:700'>⚡ ASYMMETRIC HEDGE</span>
                     — Put spreads on complacency, calls on oil shock<br>
                     <span style='color:#f59e0b;font-weight:700'>◈ 5% CASH</span>
                     — Permanent reserve for black swan opportunities<br>
@@ -2816,20 +2817,20 @@ if _view in ("raven", "killzone"):
 # ══════════════════════════════════════════════════════════════════════════════
 if _view == "agent":
     st.markdown("""
-    <div style='background:linear-gradient(135deg,#101828,#0d141c);border:1px solid #1E2832;
-                border-left:3px solid #f00069;border-radius:14px;padding:16px 22px;margin-bottom:8px'>
-        <span style='font-size:1.15rem;font-weight:900;color:#fffffe'>🤖 TACTICAL AI AGENT</span>
-        <span style='color:#a2b6df;font-size:.78rem;margin-left:10px'>
+    <div style='background:linear-gradient(135deg,#12151C,#0B0D12);border:1px solid #232833;
+                border-left:3px solid #7C83FF;border-radius:14px;padding:16px 22px;margin-bottom:8px'>
+        <span style='font-size:1.15rem;font-weight:900;color:#F4F6FA'>🤖 TACTICAL AI AGENT</span>
+        <span style='color:#8E97A8;font-size:.78rem;margin-left:10px'>
             Black Raven command center — live data querying · scenario building · strict protocol adherence
         </span>
     </div>""", unsafe_allow_html=True)
 
     if not is_agent_available():
-        st.markdown("""<div class='card-sm' style='font-size:.84rem;color:#a2b6df;line-height:1.9'>
-            <b style='color:#f00069'>Agent offline — API key required.</b><br>
+        st.markdown("""<div class='card-sm' style='font-size:.84rem;color:#8E97A8;line-height:1.9'>
+            <b style='color:#7C83FF'>Agent offline — API key required.</b><br>
             Add <code>ANTHROPIC_API_KEY = "sk-ant-..."</code> to <code>.env</code> (local) or
             Streamlit Cloud → Settings → Secrets, then refresh. Get a key at
-            <a href='https://platform.claude.com' target='_blank' style='color:#5DC7D6'>platform.claude.com</a>.
+            <a href='https://platform.claude.com' target='_blank' style='color:#7DD3FC'>platform.claude.com</a>.
         </div>""", unsafe_allow_html=True)
     else:
         if "agent_chat" not in st.session_state:
@@ -2894,8 +2895,8 @@ if _view == "agent":
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""
-<div style='text-align:center;color:#1e2533;font-size:.72rem;padding:16px 0 4px;
-            border-top:1px solid #111827;margin-top:8px'>
+<div style='text-align:center;color:#232833;font-size:.72rem;padding:16px 0 4px;
+            border-top:1px solid #12151C;margin-top:8px'>
     Markets Intelligence Dashboard &nbsp;•&nbsp; FRED · Yahoo Finance · SEC EDGAR · OpenInsider · Claude AI
     &nbsp;•&nbsp; Not financial advice &nbsp;•&nbsp; Prices may be delayed
 </div>""", unsafe_allow_html=True)

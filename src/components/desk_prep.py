@@ -22,9 +22,9 @@ RTL_CSS = """
 <style>
 .rtl {direction: rtl; text-align: right; font-size: .92rem; line-height: 1.7;}
 .rtl table {direction: rtl; border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: .84rem;}
-.rtl th {background: #111827; color: #9ca3af; font-weight: 600; padding: 6px 8px; border: 1px solid #1f2937; text-align: right;}
-.rtl td {padding: 5px 8px; border: 1px solid #1f2937; vertical-align: top;}
-.rtl h1 {font-size: 1.35rem;} .rtl h2 {font-size: 1.12rem; margin-top: 18px; border-bottom: 1px solid #1f2937; padding-bottom: 4px;}
+.rtl th {background: #12151C; color: #9ca3af; font-weight: 600; padding: 6px 8px; border: 1px solid #232833; text-align: right;}
+.rtl td {padding: 5px 8px; border: 1px solid #232833; vertical-align: top;}
+.rtl h1 {font-size: 1.35rem;} .rtl h2 {font-size: 1.12rem; margin-top: 18px; border-bottom: 1px solid #232833; padding-bottom: 4px;}
 .rtl h3 {font-size: 1rem;}
 .rtl code {direction: ltr; unicode-bidi: embed;}
 .desk-note {direction: rtl; text-align: right; color: #9ca3af; font-size: .8rem; margin: 2px 0 10px;}
