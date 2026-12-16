@@ -75,6 +75,13 @@ def _md_to_html(md: str) -> str:
 def _closes(tickers: tuple[str, ...], period: str = "1y") -> pd.DataFrame:
     c = yf.download(list(tickers), period=period, progress=False, auto_adjust=True)["Close"]
     c = c.to_frame(tickers[0]) if isinstance(c, pd.Series) else c
+    # Yahoo sometimes returns the latest session as an all-NaN row — fill it from the last trade price
+    if not c.empty and c.iloc[-1].isna().any():
+        for t in c.columns[c.iloc[-1].isna()]:
+            try:
+                c.loc[c.index[-1], t] = float(yf.Ticker(t).fast_info["last_price"])
+            except Exception:
+                pass
     # Yahoo sometimes drops symbols (rate limits on cloud hosts) — fill them from Twelve Data
     missing = [t for t in tickers if t not in c or c[t].dropna().empty]
     if missing:
@@ -217,7 +224,6 @@ def _render_triggers():
 
 
 def _render_briefing():
-    _render_triggers()
     days = list_briefings()
     if not days:
         _rtl("<p>התדריך המלא לא מפורסם בגרסה הציבורית, כי הוא כולל תוכן של המועדון.</p>"
@@ -264,6 +270,62 @@ def _render_watchlist():
     _note("דירוג = ביטחון בביצועי יתר ל-3–6 חודשים, מעודכן ע\"י האנליסט. "
           "'תחזיות מול מחיר' מעל 1 = התחזיות עלו יותר מהמחיר. "
           "'ברשת' = עד 1.5% מממוצע 50/100/200. מחירים חיים (Yahoo, השהיה אפשרית).")
+
+
+def _daily_state(r) -> str:
+    if pd.isna(r.entry_low):
+        return "⏸️ המתנה / מארב"
+    if pd.notna(r.invalidation) and r.price < r.invalidation:
+        return "❌ נפסלה"
+    if r.entry_low <= r.price <= r.entry_high:
+        return "🎯 באזור הכניסה"
+    if r.price > r.entry_high:
+        return "🟠 מעל האזור — לא לרדוף"
+    return "🔵 מתחת לאזור — ממתינים"
+
+
+@st.cache_data(ttl=120, show_spinner=False)
+def daily_watchlist_table() -> pd.DataFrame:
+    d = pd.read_csv(os.path.join(KNOW_DIR, "daily_watchlist.csv"))
+    c = _closes(tuple(d.ticker), period="1y")
+    rows = []
+    for t in d.ticker:
+        x = c[t].dropna() if t in c else pd.Series(dtype=float)
+        if len(x) > 200:
+            p = float(x.iloc[-1])
+            rows.append(dict(ticker=t, price=p, day=p / float(x.iloc[-2]) - 1,
+                             d200=p / float(x.tail(200).mean()) - 1))
+    d = d.merge(pd.DataFrame(rows), on="ticker", how="left")
+    d["state"] = d.apply(_daily_state, axis=1)
+    mid = (d.entry_low + d.entry_high) / 2
+    d["to_entry"] = mid / d.price - 1
+    d["to_inval"] = d.invalidation / d.price - 1
+    return d
+
+
+def _render_daily_watchlist():
+    path = os.path.join(KNOW_DIR, "daily_watchlist.csv")
+    if not os.path.exists(path):
+        _rtl("<p>הרשימה היומית עוד לא נוצרה (insiders_club/knowledge/daily_watchlist.csv).</p>")
+        return
+    d = daily_watchlist_table()
+    _rtl(f"<h3>רשימת מעקב יומית — מהוודאות הגבוהה לנמוכה</h3>"
+         f"<p>נבנתה בוועדת הדסק (Claude מול המחברת Kradi ai bot 1) לתאריך {d.date.iloc[0]}.</p>")
+    counts = d.state.value_counts()
+    k = st.columns(4)
+    for col, key in zip(k, ["🎯 באזור הכניסה", "🔵 מתחת לאזור — ממתינים", "🟠 מעל האזור — לא לרדוף", "❌ נפסלה"]):
+        col.metric(key, int(counts.get(key, 0)))
+    out = pd.DataFrame({
+        "דירוג": d["rank"], "מניה": d.ticker, "ודאות": d.certainty, "מצב עכשיו": d.state,
+        "מחיר": d.price.round(2), "היום": d.day.map(_pct), "מממוצע 200": d.d200.map(_pct),
+        "אזור כניסה": [f"{a:g}–{b:g}" if pd.notna(a) else "—" for a, b in zip(d.entry_low, d.entry_high)],
+        "מרחק לכניסה": d.to_entry.map(_pct), "פסילה": d.invalidation, "מרחק לפסילה": d.to_inval.map(_pct),
+        "המהלך": d.setup, "דירוג Gemini": d.gemini_rank.map(lambda v: "—" if pd.isna(v) else int(v)),
+        "הנימוק": d.reason,
+    })
+    st.dataframe(out, hide_index=True, use_container_width=True, height=min(38 * (len(out) + 1), 700))
+    _note("המצב מחושב מול מחיר אחרון (Yahoo, השהיה אפשרית). רמות הכניסה והפסילה נכתבות בכל בוקר במשימה היומית. "
+          "ניתוח לפי השיטה — לא המלצה.")
 
 
 def _render_data():
@@ -423,16 +485,18 @@ def _render_events():
         _note("חדשות הן נתונים, לא המלצה. דירוג לפי השיטה: 🔥A+ מאקרו, ⚡A צווארי בקבוק וחוזים, 📉B–C רעש.")
 
 
-def render_desk_prep():
+def render_desk_prep(view: str = "today"):
+    """Render one Desk Prep view: today | brief | hedges | events | club."""
     st.markdown(RTL_CSS, unsafe_allow_html=True)
-    sub = st.tabs(["📋 הכנה ליום המסחר", "👁️ מעקב רשימת המעקב", "📊 נתונים", "🛡️ גידורים", "📅 לוח אירועים"])
-    with sub[0]:
+    if view == "today":
+        _render_daily_watchlist()
+        with st.expander("מד תרחישים — הטריגרים של היום מול מחיר חי", expanded=True):
+            _render_triggers()
+    elif view == "brief":
         _render_briefing()
-    with sub[1]:
-        _render_watchlist()
-    with sub[2]:
-        _render_data()
-    with sub[3]:
+    elif view == "hedges":
         _render_hedges()
-    with sub[4]:
+    elif view == "events":
         _render_events()
+    elif view == "club":
+        _render_watchlist()

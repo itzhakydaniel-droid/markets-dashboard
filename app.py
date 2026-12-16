@@ -308,6 +308,26 @@ div[data-testid="stMetricDelta"]  { font-size: .8rem !important; font-weight: 60
 ::-webkit-scrollbar-track { background: #0d141c; }
 ::-webkit-scrollbar-thumb { background: #243040; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #f00069; }
+
+/* ── Navigation: horizontal radios rendered as pills (RTL) ── */
+div[data-testid="stRadio"]:has(input[name*="nav_"]) > div[role="radiogroup"],
+div.st-key-nav_area div[role="radiogroup"] { direction: rtl; }
+div[role="radiogroup"][aria-label] { gap: 8px; }
+div[data-testid="stRadio"] div[role="radiogroup"] { flex-direction: row-reverse; justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label {
+    background: #0f1622; border: 1px solid #1E2832; border-radius: 999px;
+    padding: 6px 16px !important; margin: 0 !important; cursor: pointer; transition: all .15s;
+}
+div[data-testid="stRadio"] div[role="radiogroup"] > label:hover { border-color: #5DC7D6; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label > div:first-child { display: none; }
+div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(90deg, rgba(240,0,105,.18), rgba(93,199,214,.18));
+    border-color: #f00069; color: #fffffe; font-weight: 700;
+}
+.block-container { padding-top: 1.2rem !important; }
+.element-container:has(iframe[src*="streamlit_autorefresh"]) { display: none !important; }
+div[data-testid="stRadio"]:has(input[name*="nav_sub"]) label, div.row-widget.stRadio:nth-of-type(2) label { font-size: .82rem; }
+.nav-sep { height: 1px; background: #1E2832; margin: 4px 0 14px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -561,31 +581,26 @@ with title_col:
     </div>""", unsafe_allow_html=True)
 
 with pills_col:
-    st.markdown(f"""
-    <div style='padding-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center'>
-        {"<span class='pill pill-green'>● FRED LIVE</span>" if fred_live else "<span class='pill pill-red'>● FRED OFFLINE</span>"}
-        <span class='pill pill-green'>● YAHOO FINANCE</span>
-        {"<span class='pill pill-green'>● WEBHOOK</span>" if make_ok else "<span class='pill pill-gray'>● WEBHOOK OFF</span>"}
-        <span class='pill pill-blue'>● SEC EDGAR</span>
-        {"<span class='pill pill-purple'>● AI ACTIVE</span>" if ai_ok else "<span class='pill pill-gray'>● AI OFFLINE</span>"}
-    </div>""", unsafe_allow_html=True)
+    _off = [n for n, ok in [("FRED", fred_live), ("AI", ai_ok)] if not ok]
+    if _off:
+        st.markdown(f"<div style='padding-top:16px;text-align:right;font-size:.72rem;color:#6b7280'>"
+                    f"מקורות לא פעילים: {', '.join(_off)}</div>", unsafe_allow_html=True)
 
-# Watchlist controls (flat)
-wl_c1, wl_c2, wl_c3 = st.columns([6, 2, 1])
-with wl_c1:
-    wl_input = st.text_input(
-        "Watchlist", value=", ".join(st.session_state.watchlist),
-        label_visibility="collapsed", placeholder="Tickers: NVDA, AAPL, SPY, QQQ…"
-    )
-with wl_c2:
-    if st.button("Update Watchlist", use_container_width=True):
-        st.session_state.watchlist = [t.strip().upper() for t in wl_input.split(",") if t.strip()]
-        st.cache_data.clear(); st.rerun()
-with wl_c3:
-    if st.button("⟳", use_container_width=True, help="Force refresh all data"):
-        st.cache_data.clear(); st.rerun()
 
-st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+# ══════════════════════════════════════════════════════════════════════════════
+# NAVIGATION — 4 areas × short sub-menus. Only the selected view is computed.
+# ══════════════════════════════════════════════════════════════════════════════
+_NAV = {
+    "🎯 היום": {"רשימה יומית וטריגרים": "today", "התדריך המלא": "brief", "גידורים": "hedges", "לוח אירועים": "events"},
+    "🌍 שוק": {"מאקרו": "macro", "גרף חי": "live", "סקטורים": "sectors", "רוחב ותנודתיות": "breadth"},
+    "📋 מניות": {"🎯 Kill Zone": "killzone", "רשימת המועדון": "club", "Black Raven": "raven", "מעקב וחוזק יחסי": "watch", "ניתוח מניה": "review"},
+    "⚙️ כלים": {"התראות מחיר": "alerts", "סוכן טקטי": "agent", "ייצוא גרפים": "export"},
+}
+_area = st.radio("אזור", list(_NAV), horizontal=True, key="nav_area", label_visibility="collapsed")
+_subs = _NAV[_area]
+_sub = st.radio("תצוגה", list(_subs), horizontal=True, key=f"nav_sub_{_area}", label_visibility="collapsed")
+_view = _subs[_sub]
+st.markdown("<div class='nav-sep'></div>", unsafe_allow_html=True)
 
 # ══════════════════════════════════════════════════════════════════════════════
 # LIVE TICKER TAPE — crypto / commodities / FX / yields
@@ -631,136 +646,138 @@ if not _tape_df.empty:
 # ══════════════════════════════════════════════════════════════════════════════
 # TOP BAR — ROW 1: SPY / QQQ / IWM / VIX / Macro  (with live sparklines)
 # ══════════════════════════════════════════════════════════════════════════════
-r1 = st.columns(5)
-for col, ticker, label in zip(r1[:3], ["SPY","QQQ","IWM"], ["S&P 500","Nasdaq 100","Russell 2000"]):
-    with col:
-        r = _hdr_map.get(ticker, {})
-        p   = r.get("Price"); chg = r.get("Change %")
-        p_s = f"${p:,.2f}" if isinstance(p,(int,float)) else "—"
-        c_s = f"{chg:+.2f}%" if isinstance(chg,(int,float)) else "—"
-        col_s = color_pct(chg)
-        _spk = svg_spark(_intraday.get(ticker, []), col_s)
-        st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {col_s}'>
-            <div class='kpi-label'>{label}</div>
-            <div class='kpi-value'>{p_s}</div>
-            <div style='font-size:.8rem;color:{col_s};font-weight:700'>{c_s}</div>
-            {_spk}
+if _area == "🌍 שוק":
+    r1 = st.columns(5)
+    for col, ticker, label in zip(r1[:3], ["SPY","QQQ","IWM"], ["S&P 500","Nasdaq 100","Russell 2000"]):
+        with col:
+            r = _hdr_map.get(ticker, {})
+            p   = r.get("Price"); chg = r.get("Change %")
+            p_s = f"${p:,.2f}" if isinstance(p,(int,float)) else "—"
+            c_s = f"{chg:+.2f}%" if isinstance(chg,(int,float)) else "—"
+            col_s = color_pct(chg)
+            _spk = svg_spark(_intraday.get(ticker, []), col_s)
+            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {col_s}'>
+                <div class='kpi-label'>{label}</div>
+                <div class='kpi-value'>{p_s}</div>
+                <div style='font-size:.8rem;color:{col_s};font-weight:700'>{c_s}</div>
+                {_spk}
+            </div>""", unsafe_allow_html=True)
+
+    with r1[3]:
+        vix_val  = float(_hdr_vix["VIX"].iloc[-1]) if not _hdr_vix.empty else 0
+        vix_prev = float(_hdr_vix["VIX"].iloc[-2]) if len(_hdr_vix)>1 else vix_val
+        vix_chg  = vix_val - vix_prev
+        vix_rgm  = "EXTREME FEAR" if vix_val>30 else "FEAR" if vix_val>20 else "NORMAL" if vix_val>15 else "COMPLACENT"
+        vc = "#ef4444" if vix_val>25 else "#f59e0b" if vix_val>18 else "#10b981"
+        _vspk = svg_spark(_intraday.get("^VIX", []), vc)
+        st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {vc}'>
+            <div class='kpi-label'>VIX Fear Index</div>
+            <div class='kpi-value' style='color:{vc}'>{vix_val:.2f}</div>
+            <div style='font-size:.72rem;color:{vc};font-weight:700'>
+                {vix_rgm} &nbsp;<span style='color:{"#10b981" if vix_chg<0 else "#ef4444"}'>{vix_chg:+.2f}</span>
+            </div>
+            {_vspk}
         </div>""", unsafe_allow_html=True)
 
-with r1[3]:
-    vix_val  = float(_hdr_vix["VIX"].iloc[-1]) if not _hdr_vix.empty else 0
-    vix_prev = float(_hdr_vix["VIX"].iloc[-2]) if len(_hdr_vix)>1 else vix_val
-    vix_chg  = vix_val - vix_prev
-    vix_rgm  = "EXTREME FEAR" if vix_val>30 else "FEAR" if vix_val>20 else "NORMAL" if vix_val>15 else "COMPLACENT"
-    vc = "#ef4444" if vix_val>25 else "#f59e0b" if vix_val>18 else "#10b981"
-    _vspk = svg_spark(_intraday.get("^VIX", []), vc)
-    st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {vc}'>
-        <div class='kpi-label'>VIX Fear Index</div>
-        <div class='kpi-value' style='color:{vc}'>{vix_val:.2f}</div>
-        <div style='font-size:.72rem;color:{vc};font-weight:700'>
-            {vix_rgm} &nbsp;<span style='color:{"#10b981" if vix_chg<0 else "#ef4444"}'>{vix_chg:+.2f}</span>
-        </div>
-        {_vspk}
-    </div>""", unsafe_allow_html=True)
-
-with r1[4]:
-    if fred_live:
-        try:
-            _pm = load_macro(); _ps, _pt = score_all_indicators(_pm); _pi = interpret_score(_pt)
-            mc = _pi["color"]
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {mc}'>
-                <div class='kpi-label'>Macro Score</div>
-                <div class='kpi-value' style='color:{mc}'>{_pt}/70</div>
-                <div style='font-size:.68rem;color:{mc};font-weight:700'>{_pi["emoji"]} {_pi["label"].split("—")[0].strip()}</div>
-            </div>""", unsafe_allow_html=True)
-        except Exception:
-            kpi("Macro Score","—")
-    else:
-        st.markdown("""<div class='kpi-tile'><div class='kpi-label'>Macro Score</div>
-            <div class='kpi-value' style='color:#6b7280'>—</div>
-            <div style='font-size:.68rem;color:#4b5563'>FRED key needed</div></div>""", unsafe_allow_html=True)
-
-# ══════════════════════════════════════════════════════════════════════════════
-# TOP BAR — ROW 2: Breadth / CTA / Sectors
-# ══════════════════════════════════════════════════════════════════════════════
-st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
-r2 = st.columns(6)
-
-_bc_data = [
-    ("Above 50-Day MA",  _breadth.get("pct_above_50d")  if _breadth else None),
-    ("Above 200-Day MA", _breadth.get("pct_above_200d") if _breadth else None),
-]
-for col, (lbl, val) in zip(r2[:2], _bc_data):
-    with col:
-        if val is not None:
-            bc = "#10b981" if val>70 else "#f59e0b" if val>50 else "#ef4444"
-            bl = "HEALTHY" if val>70 else "NEUTRAL" if val>50 else "WEAK"
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {bc}'>
-                <div class='kpi-label'>{lbl}</div>
-                <div class='kpi-value' style='color:{bc}'>{val:.0f}%</div>
-                <div style='font-size:.68rem;color:{bc};font-weight:700'>{bl}</div>
-            </div>""", unsafe_allow_html=True)
+    with r1[4]:
+        if fred_live:
+            try:
+                _pm = load_macro(); _ps, _pt = score_all_indicators(_pm); _pi = interpret_score(_pt)
+                mc = _pi["color"]
+                st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {mc}'>
+                    <div class='kpi-label'>Macro Score</div>
+                    <div class='kpi-value' style='color:{mc}'>{_pt}/70</div>
+                    <div style='font-size:.68rem;color:{mc};font-weight:700'>{_pi["emoji"]} {_pi["label"].split("—")[0].strip()}</div>
+                </div>""", unsafe_allow_html=True)
+            except Exception:
+                kpi("Macro Score","—")
         else:
-            st.markdown(f"""<div class='kpi-tile'><div class='kpi-label'>{lbl}</div>
-                <div class='kpi-value' style='color:#4b5563'>—</div></div>""", unsafe_allow_html=True)
+            st.markdown("""<div class='kpi-tile'><div class='kpi-label'>Macro Score</div>
+                <div class='kpi-value' style='color:#6b7280'>—</div>
+                <div style='font-size:.68rem;color:#4b5563'>FRED key needed</div></div>""", unsafe_allow_html=True)
 
-for col, asset_key, lbl in zip(r2[2:4], ["Equities (SPY)","Bonds (TLT)"], ["CTA Equities","CTA Bonds"]):
-    with col:
-        d = _cta_data.get(asset_key) if _cta_data else None
-        if d:
-            exp = d["exposure"]; reg = d["regime"]
-            cc = "#10b981" if exp>20 else "#ef4444" if exp<-20 else "#f59e0b"
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {cc}'>
-                <div class='kpi-label'>{lbl}</div>
-                <div class='kpi-value' style='color:{cc}'>{exp:+.0f}</div>
-                <div style='font-size:.68rem;color:{cc};font-weight:700'>{reg}</div>
-            </div>""", unsafe_allow_html=True)
-        else:
-            st.markdown(f"""<div class='kpi-tile'><div class='kpi-label'>{lbl}</div>
-                <div class='kpi-value' style='color:#4b5563'>—</div></div>""", unsafe_allow_html=True)
+    # ══════════════════════════════════════════════════════════════════════════════
+    # TOP BAR — ROW 2: Breadth / CTA / Sectors
+    # ══════════════════════════════════════════════════════════════════════════════
+    st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
+    r2 = st.columns(6)
 
-with r2[4]:
-    if not _sector_df.empty:
-        _td = _sector_df[_sector_df["Period"]=="1d"]
-        if not _td.empty:
-            _bst = _td.loc[_td["Return %"].idxmax()]
-            bc = color_pct(float(_bst["Return %"]))
-            _bn = str(_bst["Sector"]).replace("Consumer ","Con. ")
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {bc}'>
-                <div class='kpi-label'>Best Sector</div>
-                <div class='kpi-value' style='color:{bc};font-size:1.05rem'>{_bn}</div>
-                <div style='font-size:.72rem;color:{bc};font-weight:700'>{float(_bst["Return %"]):+.2f}%</div>
-            </div>""", unsafe_allow_html=True)
+    _bc_data = [
+        ("Above 50-Day MA",  _breadth.get("pct_above_50d")  if _breadth else None),
+        ("Above 200-Day MA", _breadth.get("pct_above_200d") if _breadth else None),
+    ]
+    for col, (lbl, val) in zip(r2[:2], _bc_data):
+        with col:
+            if val is not None:
+                bc = "#10b981" if val>70 else "#f59e0b" if val>50 else "#ef4444"
+                bl = "HEALTHY" if val>70 else "NEUTRAL" if val>50 else "WEAK"
+                st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {bc}'>
+                    <div class='kpi-label'>{lbl}</div>
+                    <div class='kpi-value' style='color:{bc}'>{val:.0f}%</div>
+                    <div style='font-size:.68rem;color:{bc};font-weight:700'>{bl}</div>
+                </div>""", unsafe_allow_html=True)
+            else:
+                st.markdown(f"""<div class='kpi-tile'><div class='kpi-label'>{lbl}</div>
+                    <div class='kpi-value' style='color:#4b5563'>—</div></div>""", unsafe_allow_html=True)
+
+    for col, asset_key, lbl in zip(r2[2:4], ["Equities (SPY)","Bonds (TLT)"], ["CTA Equities","CTA Bonds"]):
+        with col:
+            d = _cta_data.get(asset_key) if _cta_data else None
+            if d:
+                exp = d["exposure"]; reg = d["regime"]
+                cc = "#10b981" if exp>20 else "#ef4444" if exp<-20 else "#f59e0b"
+                st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {cc}'>
+                    <div class='kpi-label'>{lbl}</div>
+                    <div class='kpi-value' style='color:{cc}'>{exp:+.0f}</div>
+                    <div style='font-size:.68rem;color:{cc};font-weight:700'>{reg}</div>
+                </div>""", unsafe_allow_html=True)
+            else:
+                st.markdown(f"""<div class='kpi-tile'><div class='kpi-label'>{lbl}</div>
+                    <div class='kpi-value' style='color:#4b5563'>—</div></div>""", unsafe_allow_html=True)
+
+    with r2[4]:
+        if not _sector_df.empty:
+            _td = _sector_df[_sector_df["Period"]=="1d"]
+            if not _td.empty:
+                _bst = _td.loc[_td["Return %"].idxmax()]
+                bc = color_pct(float(_bst["Return %"]))
+                _bn = str(_bst["Sector"]).replace("Consumer ","Con. ")
+                st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {bc}'>
+                    <div class='kpi-label'>Best Sector</div>
+                    <div class='kpi-value' style='color:{bc};font-size:1.05rem'>{_bn}</div>
+                    <div style='font-size:.72rem;color:{bc};font-weight:700'>{float(_bst["Return %"]):+.2f}%</div>
+                </div>""", unsafe_allow_html=True)
+            else:
+                kpi("Best Sector","—")
         else:
             kpi("Best Sector","—")
-    else:
-        kpi("Best Sector","—")
 
-with r2[5]:
-    if not _sector_df.empty:
-        _td = _sector_df[_sector_df["Period"]=="1d"]
-        if not _td.empty:
-            _wst = _td.loc[_td["Return %"].idxmin()]
-            wc = color_pct(float(_wst["Return %"]))
-            _wn = str(_wst["Sector"]).replace("Consumer ","Con. ")
-            alert_count = len([a for a in st.session_state.alerts if not a.triggered])
-            st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {wc}'>
-                <div class='kpi-label'>Worst Sector &nbsp;
-                    <span style='color:#4b5563'>| 🔔 {alert_count}</span></div>
-                <div class='kpi-value' style='color:{wc};font-size:1.05rem'>{_wn}</div>
-                <div style='font-size:.72rem;color:{wc};font-weight:700'>{float(_wst["Return %"]):+.2f}%</div>
-            </div>""", unsafe_allow_html=True)
+    with r2[5]:
+        if not _sector_df.empty:
+            _td = _sector_df[_sector_df["Period"]=="1d"]
+            if not _td.empty:
+                _wst = _td.loc[_td["Return %"].idxmin()]
+                wc = color_pct(float(_wst["Return %"]))
+                _wn = str(_wst["Sector"]).replace("Consumer ","Con. ")
+                alert_count = len([a for a in st.session_state.alerts if not a.triggered])
+                st.markdown(f"""<div class='kpi-tile' style='border-top:2px solid {wc}'>
+                    <div class='kpi-label'>Worst Sector &nbsp;
+                        <span style='color:#4b5563'>| 🔔 {alert_count}</span></div>
+                    <div class='kpi-value' style='color:{wc};font-size:1.05rem'>{_wn}</div>
+                    <div style='font-size:.72rem;color:{wc};font-weight:700'>{float(_wst["Return %"]):+.2f}%</div>
+                </div>""", unsafe_allow_html=True)
+            else:
+                kpi("Worst Sector","—")
         else:
             kpi("Worst Sector","—")
-    else:
-        kpi("Worst Sector","—")
 
 st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
 # ══════════════════════════════════════════════════════════════════════════════
+
 # LIVE INTRADAY CHART — indices vs open, today's session
 # ══════════════════════════════════════════════════════════════════════════════
-with st.expander("📡 Live Market Chart — Indices vs Open", expanded=True):
+if _view == "live":
     _live_range = st.radio(
         "Range", ["1D", "5D", "1M", "3M"], index=0, horizontal=True,
         key="live_chart_range", label_visibility="collapsed",
@@ -977,7 +994,7 @@ def render_sector_ratings():
 # ══════════════════════════════════════════════════════════════════════════════
 # PLOTLY CHART STUDIO — publish charts to the user's Plotly account
 # ══════════════════════════════════════════════════════════════════════════════
-with st.expander("📤 Share Charts — Interactive HTML Export", expanded=False):
+if _view == "export":
     st.markdown("""<div class='card-sm' style='font-size:.8rem;color:#a2b6df;line-height:1.8'>
         Export any dashboard chart as a <b style='color:#5DC7D6'>standalone interactive HTML file</b> —
         full hover/zoom/pan, opens in any browser, no account needed. Send it to anyone or embed it in
@@ -1014,42 +1031,27 @@ with st.expander("📤 Share Charts — Interactive HTML Export", expanded=False
 # ══════════════════════════════════════════════════════════════════════════════
 # TABS
 # ══════════════════════════════════════════════════════════════════════════════
-tabs = st.tabs([
-    "🎯  Desk Prep",
-    "🌡️  Macro Score",
-    "🦅  Black Raven",
-    "🤖  Tactical Agent",
-    "🏆  Sector Ratings",
-    "📈  Watchlist & RS",
-    "🗺️  Heatmaps",
-    "🫁  Market Breadth",
-    "🌪️  Volatility & CTA",
-    "🔔  Price Alerts",
-    "🔍  Stock Review",
-])
-(tab_desk, tab_macro, tab_raven, tab_agent, tab_ratings, tab_watch, tab_heat_stocks,
- tab_breadth, tab_vol, tab_alert, tab_review) = tabs
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB — DESK PREP (daily briefing, club watchlist, data, hedges)
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_desk:
+if _view in ("today", "brief", "hedges", "events", "club"):
     from src.components.desk_prep import render_desk_prep
-    render_desk_prep()
+    render_desk_prep(_view)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB — SECTOR RATINGS (10-point method + visual breakdown)
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_ratings:
+if _view == "sectors":
     render_sector_ratings()
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 1 — MACRO SCORE
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_macro:
+if _view == "macro":
     if not fred_live:
         st.markdown("""<div class='card card-accent-yellow' style='margin-top:10px'>
             <div style='font-size:1rem;font-weight:700;color:#f59e0b;margin-bottom:6px'>⚠️ FRED API Key Required</div>
@@ -1212,7 +1214,21 @@ with tab_macro:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 2 — WATCHLIST & RS
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_watch:
+if _view == "watch":
+    wl_c1, wl_c2, wl_c3 = st.columns([6, 2, 1])
+    with wl_c1:
+        wl_input = st.text_input(
+            "Watchlist", value=", ".join(st.session_state.watchlist),
+            label_visibility="collapsed", placeholder="Tickers: NVDA, AAPL, SPY, QQQ…"
+        )
+    with wl_c2:
+        if st.button("Update Watchlist", use_container_width=True):
+            st.session_state.watchlist = [t.strip().upper() for t in wl_input.split(",") if t.strip()]
+            st.cache_data.clear(); st.rerun()
+    with wl_c3:
+        if st.button("⟳", use_container_width=True, help="Force refresh all data"):
+            st.cache_data.clear(); st.rerun()
+
     render_live_watchlist()
     with st.spinner("Loading quotes & relative strength…"):
         quotes_df = load_quotes(tuple(st.session_state.watchlist))
@@ -1394,7 +1410,7 @@ with tab_watch:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 3 — STOCKS HEATMAP
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_heat_stocks:
+if _view == "sectors":
     section("Watchlist Stock Performance Heatmap")
 
     with st.spinner("Loading stock data…"):
@@ -1533,7 +1549,7 @@ with tab_heat_stocks:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 4 — MARKET BREADTH
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_breadth:
+if _view == "breadth":
     section("Market Breadth & Internal Health  •  25-Stock S&P 500 Sample")
     breadth = _breadth
 
@@ -1584,7 +1600,7 @@ with tab_breadth:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 5 — VOLATILITY & CTA
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_vol:
+if _view == "breadth":
     _vix_range = st.radio(
         "VIX history range", ["6M", "1Y", "2Y", "5Y"], index=1,
         horizontal=True, key="vix_range", label_visibility="collapsed",
@@ -1726,7 +1742,7 @@ with tab_vol:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 6 — PRICE ALERTS
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_alert:
+if _view == "alerts":
     add_col, list_col, wh_col = st.columns([1, 1, 1])
 
     with add_col:
@@ -1789,7 +1805,7 @@ with tab_alert:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 8 — STOCK REVIEW
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_review:
+if _view == "review":
     inp_col, per_col, ai_col = st.columns([2, 1, 1])
     review_ticker = inp_col.text_input(
         "Ticker", value=st.session_state.selected_ticker,
@@ -1892,7 +1908,7 @@ with tab_review:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB — BLACK RAVEN EXECUTIVE DASHBOARD
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_raven:
+if _view in ("raven", "killzone"):
 
     # ── Protocol header ───────────────────────────────────────────────────────
     st.markdown("""
@@ -1924,11 +1940,14 @@ with tab_raven:
     </div>""", unsafe_allow_html=True)
 
     # ── MODULE SELECTOR ───────────────────────────────────────────────────────
-    br_mod = st.radio(
-        "Module",
-        ["🦅 Master Dashboard", "🧮 Entry Matrix", "🔄 Sector Rotation", "📡 Macro Matrix", "🎯 Kill Zone Radar", "📰 Catalyst Feed", "⚡ Execution Commands"],
-        horizontal=True, label_visibility="collapsed",
-    )
+    if _view == "killzone":
+        br_mod = "🎯 Kill Zone Radar"
+    else:
+        br_mod = st.radio(
+            "Module",
+            ["🦅 Master Dashboard", "🧮 Entry Matrix", "🔄 Sector Rotation", "📡 Macro Matrix", "🎯 Kill Zone Radar", "📰 Catalyst Feed", "⚡ Execution Commands"],
+            horizontal=True, label_visibility="collapsed", key="br_mod",
+        )
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
     # ════════════════════════════════════════════════════════════════════════
@@ -2795,7 +2814,7 @@ with tab_raven:
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB — TACTICAL AI AGENT (interactive command center)
 # ══════════════════════════════════════════════════════════════════════════════
-with tab_agent:
+if _view == "agent":
     st.markdown("""
     <div style='background:linear-gradient(135deg,#101828,#0d141c);border:1px solid #1E2832;
                 border-left:3px solid #f00069;border-radius:14px;padding:16px 22px;margin-bottom:8px'>

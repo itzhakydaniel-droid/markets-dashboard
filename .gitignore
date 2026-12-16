@@ -44,4 +44,5 @@ insiders_club/knowledge/*
 !insiders_club/knowledge/club_ranking.csv
 !insiders_club/knowledge/estimates_ratio.csv
 !insiders_club/knowledge/triggers.csv
+!insiders_club/knowledge/daily_watchlist.csv
 !insiders_club/screen_latest.csv

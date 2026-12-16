@@ -84,7 +84,7 @@ def get_quote(ticker: str) -> dict | None:
     """
     # curl_cffi path
     if _CURL_OK:
-        data = _curl_get(_YF_CHART.format(ticker=ticker) + "?interval=1d&range=5d")
+        data = _curl_get(_YF_CHART.format(ticker=ticker) + "?interval=1d&range=1d")  # 1d → chartPreviousClose = prior session
         if data:
             try:
                 meta = data["chart"]["result"][0]["meta"]
@@ -102,7 +102,7 @@ def get_quote(ticker: str) -> dict | None:
                 pass
 
     # standard requests fallback
-    data = _std_get(_YF_CHART.format(ticker=ticker) + "?interval=1d&range=5d")
+    data = _std_get(_YF_CHART.format(ticker=ticker) + "?interval=1d&range=1d")  # 1d → chartPreviousClose = prior session
     if data:
         try:
             meta = data["chart"]["result"][0]["meta"]
